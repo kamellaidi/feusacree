@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { getAvailable, getTotal, pickDay, readReport, tailorCv } from './logic.js';
+import { DELAYS, buildQuery, getAvailable, getTotal, getWaiting, pickDay, readReport, tailorCv } from './logic.js';
 
 test('le rapport reste bloqué tant qu’un point manque', () => {
   assert.deepEqual(readReport({ lighting: 'ok', doors: 'ko' }), {
@@ -25,4 +25,9 @@ test('le stock est celui du jour le plus chargé, le prix compte tous les jours'
 test('le CV met en premier ce que l’annonce demande, sans rien ajouter', () => {
   assert.deepEqual(tailorCv('hotel'), ['welcome', 'english', 'trained', 'till']);
   assert.deepEqual(tailorCv('shop'), ['trained', 'till', 'welcome', 'english']);
+});
+
+test('la requête affichée et le résultat suivent le même délai', () => {
+  assert.deepEqual(DELAYS.map((d) => getWaiting(d).length), [4, 3, 1]);
+  assert.ok(buildQuery(15).includes('jours_attente > 15'));
 });

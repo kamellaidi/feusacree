@@ -7,7 +7,35 @@ export const PROJECTS = {
   sahla: 'Sahla',
 };
 
-/* Assistant métier : un rapport ne sort que si tous les points sont contrôlés. */
+/* Assistant métier : trois tâches du quotidien, sur des données fictives. */
+export const TASKS = ['form', 'sql', 'backup'];
+
+export const DELAYS = [7, 15, 30];
+const FILES = [
+  { id: 'D-104', days: 41 },
+  { id: 'D-117', days: 22 },
+  { id: 'D-121', days: 16 },
+  { id: 'D-130', days: 9 },
+];
+
+export const getWaiting = (days) => FILES.filter((file) => file.days > days);
+
+export const buildQuery = (days) => `SELECT numero, jours_attente
+FROM dossiers
+WHERE statut = 'en attente'
+  AND jours_attente > ${days}
+ORDER BY jours_attente DESC;`;
+
+export const BACKUP = {
+  file: 'sauvegarde-telephone.zip',
+  records: [
+    { id: 'F-201', photos: 4 },
+    { id: 'F-202', photos: 2 },
+    { id: 'F-203', photos: 6 },
+  ],
+};
+
+/* Fiche de visite : un rapport ne sort que si tous les points sont contrôlés. */
 export const POINTS = ['lighting', 'doors', 'extinguishers'];
 
 export const readReport = (checks) => {
