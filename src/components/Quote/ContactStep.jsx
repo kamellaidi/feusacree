@@ -123,7 +123,6 @@ const ContactStep = ({ headingRef, quote, onSent }) => {
         <div className="send-failed">
           <p role="alert">{t('contact.failed')}</p>
           <CopyRequest text={summary} />
-          <a className="text-link" href="https://www.linkedin.com/in/kamellaidi" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </div>
       )}
     </form>

@@ -14,8 +14,6 @@ const Footer = () => {
         <li><a href="#demos">{t('nav.demos')}</a></li>
         <li><a href="#clients">{t('nav.clients')}</a></li>
         <li><a href="#parcours">{t('nav.background')}</a></li>
-        <li><a href="https://www.linkedin.com/in/kamellaidi" target="_blank" rel="noopener noreferrer me">LinkedIn</a></li>
-        <li><a href="https://github.com/kamellaidi" target="_blank" rel="noopener noreferrer me">GitHub</a></li>
       </ul>
     </footer>
   );
