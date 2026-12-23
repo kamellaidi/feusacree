@@ -23,14 +23,18 @@
 /* Une fois la demande lancée, la question prend la première place */
 .is-started h1 { font-size: var(--text-lg); letter-spacing: 0; color: var(--ash); }
 
+.quote-links { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); margin-top: var(--space-2); }
+.quote-resume { margin-top: var(--space-5); }
+
 .quote-intro { max-width: 46ch; margin-top: var(--space-4); font-size: var(--text-lg); color: var(--ash); }
 
 .step { margin-top: var(--space-6); max-width: 40rem; animation: step-in 420ms var(--ease-out); }
-.is-started .step { margin-top: var(--space-7); }
+.is-started .step { margin-top: var(--space-6); }
 .step h2 { font-size: var(--text-xl); }
 .is-started .step h2 { font-size: var(--text-2xl); }
 .step-position, .step-hint { color: var(--ash); }
-.step-position { margin-bottom: var(--space-2); font-variant-numeric: tabular-nums; }
+.step-position { font-variant-numeric: tabular-nums; }
+.step-top { display: flex; align-items: center; gap: var(--space-5); margin-bottom: var(--space-3); }
 .step-hint { margin-top: var(--space-2); }
 
 @keyframes step-in {

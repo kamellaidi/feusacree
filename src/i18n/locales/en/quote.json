@@ -1,10 +1,10 @@
 {
-  "title": "One click, one quote request.",
-  "intro": "Kamel Laidi, project manager and full stack developer. I scope your project, then I build it.",
-  "see_projects": "See completed projects",
+  "title": "Your work, turned into a tool.",
+  "intro": "I'm Kamel Laidi. I start from the way you work, then build the application, automation or AI agent that saves you time.",
+  "see_projects": "Try the demos",
   "write": {
     "label": "Or describe it in one sentence",
-    "placeholder": "E.g. automate our Excel reports",
+    "placeholder": "E.g. move our paper forms to tablets",
     "submit": "Analyse"
   },
   "nav": {
@@ -15,17 +15,19 @@
     "skip": "Skip",
     "finish": "Go straight to sending",
     "restart": "Start over",
-    "multi": "You can pick several"
+    "multi": "You can pick several",
+    "home": "Home"
   },
   "questions": {
     "need": {
       "label": "What do you need?",
       "options": {
-        "site": "A website",
-        "app": "An application",
-        "tool": "An internal tool",
-        "data": "Dashboards",
-        "lead": "A project manager",
+        "tool": "Digitalise a process",
+        "ai": "Put AI to work",
+        "data": "Connect my tools and data",
+        "lead": "Get support on a project",
+        "app": "Create an application",
+        "site": "Create a website",
         "unsure": "I'm not sure yet",
         "hire": "I'm hiring"
       }
@@ -169,6 +171,25 @@
         "over10": "Over €10,000",
         "unknown": "Let's work it out"
       }
+    },
+    "aiTask": {
+      "label": "Which task should it take on?",
+      "options": {
+        "answer": "Answer requests",
+        "sort": "Read and sort documents",
+        "write": "Write texts or reports",
+        "search": "Find information",
+        "chain": "Run steps across several tools"
+      }
+    },
+    "aiData": {
+      "label": "What data will it see?",
+      "options": {
+        "public": "Public data",
+        "internal": "Internal documents",
+        "personal": "Personal data",
+        "unknown": "I don't know"
+      }
     }
   },
   "analysis": {
@@ -181,7 +202,7 @@
       "large": "Substantial project"
     },
     "size_note": "Automatic estimate based on your answers. The priced quote comes from me.",
-    "projects": "I have already built",
+    "projects": "A similar project",
     "tech": "Likely technologies",
     "points_title": "To clarify together",
     "warnings": {
@@ -216,7 +237,14 @@
       "time": "The task that comes back most often",
       "visibility": "What your customers need to find",
       "dev": "Your technical stack",
-      "hybrid": "The balance between managing and coding"
+      "hybrid": "The balance between managing and coding",
+      "personal": "Where personal data may be processed",
+      "internal": "Who is allowed to see these documents",
+      "answer": "The most frequent questions, and who reviews the answers",
+      "sort": "A few sample documents and the expected sorting",
+      "write": "An example of a good text",
+      "search": "Where the information lives today",
+      "chain": "The steps a person must approve"
     }
   },
   "contact": {
@@ -252,5 +280,7 @@
     "subject_hire": "Job proposal",
     "reference": "Reference project",
     "sentence": "Description"
-  }
+  },
+  "hiring": "Hiring?",
+  "resume": "Resume my request"
 }

@@ -1,19 +1,22 @@
 {
   "title": "Background",
   "qualiconsult": {
-    "title": "Project Manager & Developer",
-    "company": "QUALICONSULT Sécurité",
+    "title": "Technical project manager and developer",
+    "company": "Qualiconsult Sécurité",
     "period": "Since December 2022",
-    "axis_management_label": "Project management",
-    "axis_management_desc": "Leading CEE and Fire Safety files: coordinating IT teams, field staff and subcontractors, COFRAC compliance tracking, management reporting.",
-    "axis_dev_label": "Development",
-    "axis_dev_desc": "Building internal tools: dynamic Daxium forms, webhook automation, SAP HANA and SQL Server databases, SAP Analytics Cloud dashboards."
+    "description": "I gather the need in the field, write the specifications, build, run acceptance testing and train the users. I coordinate IT, technical management, field teams and vendors."
+  },
+  "sales": {
+    "title": "Travel sales, then B2B sales",
+    "company": "Carrefour Voyages, Verdié Voyages, Visit Europe",
+    "period": "2015 to 2022",
+    "description": "Seven years of sales and customer relations. I learned to listen to a need and to explain an offer to people who have no time."
   },
   "oclock": {
-    "title": "Full Stack Developer, bootcamp",
-    "company": "O'Clock",
+    "title": "Web and mobile developer training",
+    "company": "O’Clock",
     "period": "February to September 2022",
-    "description": "Intensive 798-hour web development bootcamp. React specialisation. RNCP Level 4. Final project delivered in a team of 5 using Agile methodology."
+    "description": "798 hours of intensive training, French RNCP level 5 qualification."
   },
   "hire_title": "Hiring?",
   "hire_body": "Three questions are enough to offer me a role or a contract.",

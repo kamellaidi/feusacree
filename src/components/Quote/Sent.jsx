@@ -10,7 +10,7 @@ const Sent = ({ headingRef, quote, contact }) => {
       <p>{t('sent.body', contact)}</p>
       <div className="step-actions">
         <button type="button" className="button-secondary" onClick={quote.restart}>{t('sent.again')}</button>
-        <a className="text-link" href="#projets">{t('see_projects')}</a>
+        <a className="text-link" href="#demos">{t('see_projects')}</a>
       </div>
     </div>
   );

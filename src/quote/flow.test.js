@@ -22,7 +22,7 @@ test('chaque question et option a un libellé en français et en anglais', () =>
 
 test("chaque point, alerte et projet cité par l'analyse a un libellé", () => {
   const { analysis } = load('fr');
-  const { items } = JSON.parse(readFileSync(new URL('../i18n/locales/fr/projects.json', import.meta.url)));
+  const { items } = JSON.parse(readFileSync(new URL('../i18n/locales/fr/demos.json', import.meta.url)));
   for (const need of NEEDS) {
     for (const q of getQuestions(need)) {
       for (const o of q.options) {
@@ -54,6 +54,10 @@ test('la phrase libre est orientée vers le bon besoin', () => {
     'Un tableau de bord SAP': 'data',
     'Nous recrutons un développeur': 'hire',
     'Je cherche un chef de projet': 'lead',
+    'Placer un agent IA dans mon service client': 'ai',
+    'Passer nos fiches papier au numérique': 'tool',
+    'J’ai une idée à lancer': 'unsure',
+    'Un site pour mon agent immobilier': 'site',
     'bonjour': 'unsure',
     'an online store': 'site',
   };
@@ -70,7 +74,7 @@ test("l'ampleur attend une vraie réponse puis grandit avec le périmètre", () 
 });
 
 test('le projet choisi comme référence passe en premier', () => {
-  assert.equal(analyze({ need: 'app', appPlatform: 'web' }, 'traceapp').projects[0], 'traceapp');
+  assert.equal(analyze({ need: 'app', appPlatform: 'web' }, 'locstore').projects[0], 'locstore');
 });
 
 test('la progression ne compte que les réponses données', () => {

@@ -1,12 +1,14 @@
 {
-  "title": "Compétences",
   "categories": {
-    "frontend": "Front-End",
-    "backend": "Back-End & API",
-    "databases": "Bases de données",
-    "sap": "Écosystème SAP & Métier",
-    "tools": "Outils",
-    "learning": "En acquisition"
+    "project": "Projet",
+    "build": "Développement",
+    "connect": "Données et intégration",
+    "ai": "IA"
   },
-  "capm": "CAPM PMI (en cours)"
+  "items": {
+    "project": "Spécifications, recette, formation, conduite du changement, CAPM (PMI) en cours",
+    "build": "JavaScript, React, Vue, Node.js, PHP, Laravel",
+    "connect": "SQL Server, PostgreSQL, SAP HANA, SAP Analytics Cloud, Daxium, DocuSign, Microsoft Graph",
+    "ai": "Intégration de modèles de langage, relais entre modèles, contrôle des réponses"
+  }
 }

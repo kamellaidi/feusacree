@@ -1,24 +1,14 @@
 {
   "nav": {
-    "projects": "Projects",
     "background": "Background",
     "quote": "Request a quote",
     "switch_lang": "FR",
     "switch_label": "Passer en français",
     "home": "Kamel Laidi, back to top",
     "skip": "Skip to content",
-    "quote_short": "Quote"
-  },
-  "modal": {
-    "view_interface": "Interface",
-    "view_code": "Code",
-    "github_cta": "View on GitHub",
-    "close": "Close",
-    "prev": "Previous feature",
-    "next": "Next feature",
-    "zoom_in": "Zoom in",
-    "zoom_out": "Zoom out",
-    "position": "{{current}} of {{total}}"
+    "quote_short": "Quote",
+    "cases": "Your needs",
+    "demos": "Demos"
   },
   "footer": {
     "title": "Your project starts with one click.",

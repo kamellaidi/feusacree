@@ -2,7 +2,8 @@ import { HelmetProvider } from 'react-helmet-async';
 import Seo from './components/SEO/SEO';
 import Header from './components/Header/Header';
 import Quote from './components/Quote/Quote';
-import Projects from './components/Projects/Projects';
+import Cases from './components/Cases/Cases';
+import Demos from './components/Demos/Demos';
 import Background from './components/Background/Background';
 import Footer from './components/Footer/Footer';
 import { useQuote } from './hooks/useQuote';
@@ -13,10 +14,11 @@ const App = () => {
   return (
     <HelmetProvider>
       <Seo />
-      <Header />
+      <Header onHome={quote.goHome} />
       <main>
         <Quote quote={quote} />
-        <Projects onRequest={(project) => quote.start(project.need, { reference: project.id })} />
+        <Cases onRequest={quote.start} />
+        <Demos onRequest={(id, need) => quote.start(need, { reference: id })} />
         <Background onHire={() => quote.start({ need: 'hire' })} />
       </main>
       <Footer />
