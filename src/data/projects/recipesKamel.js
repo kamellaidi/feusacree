@@ -1,6 +1,6 @@
 // Import des images interface
-import recipeskamel_front_home from '../../assets/screenshots_projects/recipeskamel/recipeskamel_front_home.png';
-import recipeskamel_front_recipe from '../../assets/screenshots_projects/recipeskamel/recipeskamel_front_recipe.png';
+import recipeskamel_front_home from '../../assets/screenshots_projects/recipeskamel/recipeskamel_front_home.webp';
+import recipeskamel_front_recipe from '../../assets/screenshots_projects/recipeskamel/recipeskamel_front_recipe.webp';
 
 export const recipesKamelProject = {
     title: "RecipesKamel",

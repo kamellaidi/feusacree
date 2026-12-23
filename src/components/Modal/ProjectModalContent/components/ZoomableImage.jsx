@@ -1,4 +1,5 @@
-import React, { useRef, useCallback } from 'react';
+import { useRef, useCallback } from 'react';
+import { useTranslation } from 'react-i18next';
 import { ZoomIn, ZoomOut } from 'lucide-react';
 
 const ZoomableImage = ({ 
@@ -9,6 +10,7 @@ const ZoomableImage = ({
   onZoomOut,
   alt 
 }) => {
+  const { t } = useTranslation();
   const imageRef = useRef(null);
 
   const handleMouseMove = useCallback((e) => {
@@ -33,13 +35,13 @@ const ZoomableImage = ({
   }, [zoom, onZoom]);
 
   return (
-    <>
+    <div className="zoomable-image">
       <div className="zoom-controls">
-        <button onClick={onZoomOut} className="zoom-button">
-          <ZoomOut size={20} />
+        <button type="button" onClick={onZoomOut} className="icon-button" aria-label={t('modal.zoom_out')}>
+          <ZoomOut size={20} aria-hidden="true" />
         </button>
-        <button onClick={onZoomIn} className="zoom-button">
-          <ZoomIn size={20} />
+        <button type="button" onClick={onZoomIn} className="icon-button" aria-label={t('modal.zoom_in')}>
+          <ZoomIn size={20} aria-hidden="true" />
         </button>
       </div>
 
@@ -54,12 +56,11 @@ const ZoomableImage = ({
           onClick={handleImageClick}
           style={{
             transform: `scale(${zoom})`,
-            transition: 'transform 0.2s ease'
           }}
           className={zoom > 1 ? 'zoomed' : 'zoomable'}
         />
       </div>
-    </>
+    </div>
   );
 };
 

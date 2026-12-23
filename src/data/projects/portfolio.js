@@ -1,18 +1,13 @@
-import portfolio_home from '../../assets/screenshots_projects/portfolio/feusacree_home_front.png';
-import portfolio_modal from '../../assets/screenshots_projects/portfolio/feusacree_modal_front.png';
-import portfolio_projects from '../../assets/screenshots_projects/portfolio/feusacree_projets_front.png';
-
 export const portfolioProject = {
   title: "Feu Sacré",
-  description: "Portfolio React avec hooks personnalisés, background vidéo animé et toggle Interface/Code.",
-  longDescription: "Portfolio construit de zéro, sans template ni UI library. Architecture React avec hooks custom (useFeatureNavigation, useZoom), background vidéo full-screen, modals projet avec toggle Interface/Code et zoom interactif. Navigation scroll-aware, design 100% CSS custom.",
+  description: "Portfolio React et portail de demande de devis interactif.",
+  longDescription: "Portfolio construit de zéro, sans template ni UI library. La page d'accueil est un parcours de devis : quelques questions ciblées, une première lecture calculée à partir des réponses, puis l'envoi. La logique du devis est écrite en fonctions pures, testées à part de React.",
   githubUrl: "https://github.com/kamellaidi/feusacree",
   features: [
     {
       name: "Hooks personnalisés",
       interface: {
-        image: portfolio_home,
-        description: "Interface principale : présentation, projets, compétences et contact sur une seule page avec navigation smooth-scroll."
+        description: "Passage d'une fonction à l'autre dans la fiche d'un projet."
       },
       code: {
         type: "snippet",
@@ -43,8 +38,7 @@ export const useFeatureNavigation = (features) => {
     {
       name: "Modal & Zoom interactif",
       interface: {
-        image: portfolio_modal,
-        description: "Modal projet avec galerie de features, navigation prev/next, toggle Interface/Code et zoom au clic."
+        description: "Agrandissement des captures au clic ou avec les boutons."
       },
       code: {
         type: "snippet",
@@ -74,37 +68,19 @@ export const useZoom = (initialZoom = ZOOM_CONFIG.DEFAULT) => {
       }
     },
     {
-      name: "Background Vidéo & Navbar",
+      name: "Première lecture du devis",
       interface: {
-        image: portfolio_projects,
-        description: "Section projets avec cards cliquables, badges technos et accès aux modals."
+        description: "À chaque réponse, la page met à jour l'ampleur du projet, les réalisations proches et les points à préciser."
       },
       code: {
         type: "snippet",
         language: "javascript",
-        description: "Navbar scroll-aware : masque la navigation desktop une fois la première section passée.",
-        snippet: `// src/components/Navbar/Navbar.jsx (extrait)
-const Navbar = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  const [showDesktopNav, setShowDesktopNav] = useState(true);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrollPosition = window.scrollY;
-      const windowHeight = window.innerHeight;
-      setShowDesktopNav(scrollPosition < windowHeight);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const scrollToSection = (sectionId) => {
-    document.getElementById(sectionId)
-      ?.scrollIntoView({ behavior: 'smooth' });
-    setIsOpen(false);
-  };
-
-  // ...
+        description: "toggleOption : dans une question à choix multiples, « rien » exclut les autres réponses, et inversement.",
+        snippet: `// src/quote/flow.js
+export const toggleOption = (current = [], option) => {
+  if (current.includes(option)) return current.filter((o) => o !== option);
+  if (option === EXCLUSIVE) return [option];
+  return [...current.filter((o) => o !== EXCLUSIVE), option];
 };`
       }
     }

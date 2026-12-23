@@ -1,8 +1,3 @@
-// Import des screenshots de code
-import ceeplanning_code_controller from '../../assets/screenshots_projects/ceeplanning/ceeplanning_code_controller.png';
-import ceeplanning_code_model from '../../assets/screenshots_projects/ceeplanning/ceeplanning_code_model.png';
-import ceeplanning_code_service from '../../assets/screenshots_projects/ceeplanning/ceeplanning_code_service.png';
-
 export const ceePlanningProject = {
   title: "CEE Planning Tool",
   description: "Outil de planification de dossiers CEE développé en PHP / Laravel. Gestion des interventions, des inspecteurs et des créneaux disponibles.",
@@ -11,7 +6,6 @@ export const ceePlanningProject = {
     {
       name: "Gestion des dossiers CEE",
       interface: {
-        image: ceeplanning_code_controller,
         description: "Formulaire de création de dossier : bénéficiaire, adresse, nature des travaux (isolation, chauffage, menuiseries…), surface, date prévue. Validation côté serveur avec les règles métier CEE."
       },
       code: {
@@ -71,7 +65,6 @@ class DossierCEEController extends Controller
     {
       name: "Modèle & Relations Laravel",
       interface: {
-        image: ceeplanning_code_model,
         description: "Modèle DossierCEE avec relations polymorphiques vers les types de travaux CEE, belongsTo inspecteur, scopes de filtrage par statut. Migrations et seeders pour les codes travaux ATEE."
       },
       code: {
@@ -128,7 +121,6 @@ class DossierCEE extends Model
     {
       name: "Service de planification",
       interface: {
-        image: ceeplanning_code_service,
         description: "Calendrier mensuel des visites avec créneaux disponibles par inspecteur. Détection des conflits, affectation automatique au premier inspecteur libre, notifications email à la confirmation."
       },
       code: {

@@ -1,6 +1,6 @@
-import dubaiHome1 from '../../assets/screenshots_projects/dubaiHome1.png';
-import dubaiHome2 from '../../assets/screenshots_projects/dubaiHome2.png';
-import dubaiHome3 from '../../assets/screenshots_projects/dubaiHome3.png';
+import dubaiHome1 from '../../assets/screenshots_projects/dubaiHome1.webp';
+import dubaiHome2 from '../../assets/screenshots_projects/dubaiHome2.webp';
+import dubaiHome3 from '../../assets/screenshots_projects/dubaiHome3.webp';
 
 export const dubaiHomeProject = {
   title: "DubaiHome",

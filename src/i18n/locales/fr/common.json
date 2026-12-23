@@ -1,14 +1,31 @@
 {
   "nav": {
-    "presentation": "Présentation",
     "projects": "Projets",
-    "skills": "Compétences",
-    "contact": "Contact",
-    "switch_lang": "EN"
+    "background": "Parcours",
+    "quote": "Demander un devis",
+    "switch_lang": "EN",
+    "switch_label": "Switch to English",
+    "home": "Kamel Laidi, retour en haut",
+    "skip": "Aller au contenu",
+    "quote_short": "Devis"
   },
   "modal": {
     "view_interface": "Interface",
     "view_code": "Code",
-    "github_cta": "Voir sur GitHub →"
+    "github_cta": "Voir sur GitHub",
+    "close": "Fermer",
+    "prev": "Fonction précédente",
+    "next": "Fonction suivante",
+    "zoom_in": "Agrandir",
+    "zoom_out": "Réduire",
+    "position": "{{current}} sur {{total}}"
+  },
+  "footer": {
+    "title": "Votre projet commence par un clic.",
+    "place": "Saint-Maur-des-Fossés (94), Île-de-France"
+  },
+  "fire": {
+    "pause": "Mettre le feu en pause",
+    "play": "Animer le feu"
   }
 }

@@ -1,5 +1,18 @@
 {
-  "title": "Projects",
-  "github_cta": "View on GitHub →",
-  "in_progress": "In development"
+  "title": "Completed projects",
+  "similar": "Request a similar project",
+  "details": "View project",
+  "code": "View code",
+  "items": {
+    "locstore": "Event equipment rental shop: availability, cart, customer account.",
+    "dubaihome": "Property search in Dubai with filters and detailed listings.",
+    "recipeskamel": "Algerian recipes to browse.",
+    "qualiconsult": "Generates Word reports from Daxium forms. In production at QUALICONSULT Sécurité.",
+    "ceeplanning": "Schedules CEE files, inspectors and visit slots.",
+    "muscletracker": "Workout tracking on mobile, with a web version and accounts.",
+    "traceapp": "Voice workout coach that announces exercises and counts sets.",
+    "dicodz": "French and Algerian dictionary with instant search.",
+    "portfolio": "This site: the quote flow, the first reading and the fire that catches."
+  },
+  "screenshot": "Screenshot of {{name}}"
 }
