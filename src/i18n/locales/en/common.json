@@ -8,11 +8,12 @@
     "skip": "Skip to content",
     "quote_short": "Quote",
     "cases": "Your needs",
-    "demos": "Demos"
+    "demos": "Demos",
+    "clients": "Clients"
   },
   "footer": {
     "title": "Your project starts with one click.",
-    "place": "Saint-Maur-des-Fossés, near Paris"
+    "place": "Paris area, and remote"
   },
   "fire": {
     "pause": "Pause the fire",

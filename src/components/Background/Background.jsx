@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import './background.css';
 
-const JOBS = ['qualiconsult', 'sales', 'oclock'];
+const JOBS = ['inspection', 'sales', 'training'];
 const SKILLS = ['project', 'build', 'connect', 'ai'];
 
 const Background = ({ onHire }) => {

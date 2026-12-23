@@ -13,6 +13,7 @@ const Header = ({ onHome }) => {
       <nav aria-label="Navigation">
         <a href="#metier">{t('nav.cases')}</a>
         <a href="#demos">{t('nav.demos')}</a>
+        <a href="#clients">{t('nav.clients')}</a>
         <a href="#parcours">{t('nav.background')}</a>
       </nav>
       <button type="button" className="header-lang" lang={otherLang} onClick={switchLanguage} aria-label={`${t('nav.switch_lang')}, ${t('nav.switch_label')}`}>

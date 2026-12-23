@@ -142,7 +142,8 @@
 
 .reading-answers button:hover { background: var(--plum-raised); color: var(--flame); }
 .reading-answers svg { flex: none; }
-.reading-size { margin-top: var(--space-5); font-family: var(--font-display); font-size: var(--text-lg); color: var(--flame); }
+.reading-size { margin-top: var(--space-4); font-family: var(--font-display); font-size: var(--text-xl); }
+.contact-estimate { margin-bottom: var(--space-4); }
 .reading-warning { margin-top: var(--space-2); }
 .reading dl { display: grid; gap: var(--space-4); margin-top: var(--space-4); }
 .reading dt { color: var(--ash); font-size: var(--text-sm); }

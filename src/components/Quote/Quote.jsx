@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { analyze, getProgress, getQuestions, readSentence } from '../../quote/flow';
 import AssistantDemo from '../Demos/AssistantDemo';
+import Marked from '../Marked';
 import Fire from '../Fire/Fire';
 import Question from './Question';
 import ContactStep from './ContactStep';
@@ -69,7 +70,7 @@ const Quote = ({ quote }) => {
     <section id="devis" className={`quote ${started ? 'is-started' : ''}`}>
       <div className="quote-main">
         <h1>{t('title')}</h1>
-        {!started && <p className="quote-intro">{t('intro')}</p>}
+        {!started && <p className="quote-intro"><Marked>{t('intro')}</Marked></p>}
 
         {!started && answers.need && (
           <button type="button" className="button-primary quote-resume" onClick={quote.resume}>{t('resume')}</button>

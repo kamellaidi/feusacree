@@ -1,14 +1,14 @@
 {
   "categories": {
     "project": "Projet",
-    "build": "Développement",
-    "connect": "Données et intégration",
+    "build": "Sites et applications",
+    "connect": "Données et automatisation",
     "ai": "IA"
   },
   "items": {
-    "project": "Spécifications, recette, formation, conduite du changement, CAPM (PMI) en cours",
-    "build": "JavaScript, React, Vue, Node.js, PHP, Laravel",
-    "connect": "SQL Server, PostgreSQL, SAP HANA, SAP Analytics Cloud, Daxium, DocuSign, Microsoft Graph",
-    "ai": "Intégration de modèles de langage, relais entre modèles, contrôle des réponses"
+    "project": "Écoute du besoin, cahier des charges, tests, formation, accompagnement au changement",
+    "build": "Site vitrine, boutique en ligne, réservation, application web et mobile, en JavaScript",
+    "connect": "Tableaux de bord, BI, extraction de données, connexion entre logiciels, signature électronique, documents automatiques",
+    "ai": "Agents IA, assistants, lecture et rédaction de documents, contrôle des réponses"
   }
 }

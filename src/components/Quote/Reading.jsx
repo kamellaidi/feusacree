@@ -1,16 +1,27 @@
 import { useTranslation } from 'react-i18next';
 import { Pencil } from 'lucide-react';
 import { isAnswered } from '../../quote/flow';
-import { answerLabels } from '../../quote/summary';
+import { answerLabels, formatEstimate } from '../../quote/summary';
 import { PROJECTS } from '../../demos/logic';
 
 const Reading = ({ analysis, answers, sentence, questions, onEdit }) => {
-  const { t } = useTranslation('quote');
-  const { size, projects, tech, points, warnings } = analysis;
+  const { t, i18n } = useTranslation('quote');
+  const { estimate, projects, points, warnings } = analysis;
 
   return (
     <aside className="reading" aria-labelledby="reading-title">
       <h2 id="reading-title">{t('analysis.title')}</h2>
+      <div role="status">
+        {estimate && (
+          <p className="reading-size">
+            <mark>{t('analysis.estimate', formatEstimate(estimate, i18n.resolvedLanguage))}</mark>
+          </p>
+        )}
+        {warnings.map((warning) => (
+          <p key={warning} className="reading-warning">{t(`analysis.warnings.${warning}`)}</p>
+        ))}
+      </div>
+      {estimate && <p className="reading-note">{t('analysis.size_note')}</p>}
       {sentence && <p className="reading-sentence">{t('analysis.reading', { text: sentence })}</p>}
 
       <ul className="reading-answers">
@@ -28,24 +39,11 @@ const Reading = ({ analysis, answers, sentence, questions, onEdit }) => {
         })}
       </ul>
 
-      <div role="status">
-        {size && <p className="reading-size">{t(`analysis.size.${size}`)}</p>}
-        {warnings.map((warning) => (
-          <p key={warning} className="reading-warning">{t(`analysis.warnings.${warning}`)}</p>
-        ))}
-      </div>
-
       <dl>
         {projects.length > 0 && (
           <div>
             <dt>{t('analysis.projects')}</dt>
             <dd>{projects.map((id) => PROJECTS[id]).join(', ')}</dd>
-          </div>
-        )}
-        {tech.length > 0 && (
-          <div>
-            <dt>{t('analysis.tech')}</dt>
-            <dd>{tech.join(', ')}</dd>
           </div>
         )}
         {points.length > 0 && (
@@ -55,7 +53,6 @@ const Reading = ({ analysis, answers, sentence, questions, onEdit }) => {
           </div>
         )}
       </dl>
-      {size && <p className="reading-note">{t('analysis.size_note')}</p>}
     </aside>
   );
 };

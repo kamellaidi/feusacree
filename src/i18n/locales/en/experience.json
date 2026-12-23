@@ -1,20 +1,20 @@
 {
   "title": "Background",
-  "qualiconsult": {
+  "inspection": {
     "title": "Technical project manager and developer",
-    "company": "Qualiconsult Sécurité",
+    "company": "Construction sector, building inspection",
     "period": "Since December 2022",
-    "description": "I gather the need in the field, write the specifications, build, run acceptance testing and train the users. I coordinate IT, technical management, field teams and vendors."
+    "description": "I gather the need in the field, write it down, build, test and train the users. I connect management, IT, the teams and the vendors."
   },
   "sales": {
     "title": "Travel sales, then B2B sales",
-    "company": "Carrefour Voyages, Verdié Voyages, Visit Europe",
+    "company": "Travel industry",
     "period": "2015 to 2022",
     "description": "Seven years of sales and customer relations. I learned to listen to a need and to explain an offer to people who have no time."
   },
-  "oclock": {
+  "training": {
     "title": "Web and mobile developer training",
-    "company": "O’Clock",
+    "company": "Web development school",
     "period": "February to September 2022",
     "description": "798 hours of intensive training, French RNCP level 5 qualification."
   },

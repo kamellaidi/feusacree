@@ -1,0 +1,17 @@
+{
+  "title": "Ils m’ont fait confiance",
+  "items": {
+    "mohand": {
+      "name": "Mohand L.",
+      "job": "Artisan taxi, à son compte",
+      "need": "Il voulait **gérer ses comptes** et garder ses documents à jour.",
+      "done": "Je lui ai fait une application qui **rapproche ses comptes et sa comptabilité**, se consulte **en temps réel** et **remplit ses documents automatiquement**."
+    },
+    "soufiane": {
+      "name": "Soufiane C.",
+      "job": "Candidat, CV à refaire",
+      "need": "Il avait besoin d’un **nouveau CV**.",
+      "done": "Il l’a refait avec **Sévée**, mon application qui adapte un CV à chaque annonce. Vous pouvez l’essayer plus haut."
+    }
+  }
+}

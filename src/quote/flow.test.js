@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import {
   NEEDS, analyze, getProgress, getQuestions, readSentence, toggleOption, validateContact,
 } from './flow.js';
+import { OPTIONS } from './prices.js';
 
 const load = (lng) =>
   JSON.parse(readFileSync(new URL(`../i18n/locales/${lng}/quote.json`, import.meta.url)));
@@ -34,9 +35,8 @@ test("chaque point, alerte et projet cité par l'analyse a un libellé", () => {
   }
 });
 
-test('un recruteur ne voit jamais la question du budget', () => {
-  assert.ok(!getQuestions('hire').some((q) => q.id === 'budget'));
-  assert.ok(getQuestions('site').some((q) => q.id === 'budget'));
+test('un recruteur ne voit jamais de prix', () => {
+  assert.equal(analyze({ need: 'hire', hireRole: 'dev' }).estimate, null);
 });
 
 test('« rien » exclut les autres choix, et inversement', () => {
@@ -51,26 +51,41 @@ test('la phrase libre est orientée vers le bon besoin', () => {
     'Refonte de mon site vitrine': 'site',
     'une appli mobile pour mes clients': 'app',
     'Automatiser nos rapports Excel': 'tool',
-    'Un tableau de bord SAP': 'data',
+    'Un tableau de bord pour mes ventes': 'data',
     'Nous recrutons un développeur': 'hire',
     'Je cherche un chef de projet': 'lead',
     'Placer un agent IA dans mon service client': 'ai',
     'Passer nos fiches papier au numérique': 'tool',
     'J’ai une idée à lancer': 'unsure',
     'Un site pour mon agent immobilier': 'site',
+    'Suivre ma compta de taxi': 'tool',
     'bonjour': 'unsure',
     'an online store': 'site',
   };
   for (const [text, need] of Object.entries(cases)) assert.equal(readSentence(text).need, need, text);
 });
 
-test("l'ampleur attend une vraie réponse puis grandit avec le périmètre", () => {
-  assert.equal(analyze({ need: 'site' }).size, null);
-  assert.equal(analyze({ need: 'site', siteGoal: 'showcase' }).size, 'small');
-  assert.equal(analyze({ need: 'site', siteGoal: 'shop' }).size, 'medium');
-  const big = { need: 'app', appPlatform: 'both', appFeatures: ['payment'] };
-  assert.equal(analyze(big).size, 'large');
-  assert.deepEqual(analyze({ ...big, deadline: 'asap', budget: 'under1' }).warnings, ['tightDeadline', 'tightBudget']);
+test("l'estimation attend une vraie réponse puis grandit avec le périmètre", () => {
+  assert.equal(analyze({ need: 'site' }).estimate, null);
+  assert.equal(analyze({ need: 'lead', leadPhase: 'framing' }).estimate, null);
+  assert.deepEqual(analyze({ need: 'site', siteGoal: 'showcase' }).estimate, { low: 400, high: 900 });
+  assert.deepEqual(
+    analyze({ need: 'site', siteGoal: 'showcase', siteSize: 'few', siteReady: ['nothing'] }).estimate,
+    { low: 850, high: 2000 },
+  );
+  const big = { need: 'app', appPlatform: 'both', appFeatures: ['payment'], deadline: 'asap' };
+  assert.deepEqual(analyze(big).estimate, { low: 5500, high: 11200 });
+  assert.deepEqual(analyze(big).warnings, ['tightDeadline']);
+});
+
+test('chaque prix du barème correspond à une option proposée, bas puis haut', () => {
+  const questions = NEEDS.flatMap(getQuestions);
+  for (const [id, prices] of Object.entries(OPTIONS)) {
+    for (const [option, [low, high]] of Object.entries(prices)) {
+      assert.ok(questions.find((q) => q.id === id)?.options.includes(option), `${id}.${option}`);
+      assert.ok(low <= high, `${id}.${option}`);
+    }
+  }
 });
 
 test('le projet choisi comme référence passe en premier', () => {

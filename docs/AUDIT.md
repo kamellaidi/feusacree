@@ -42,7 +42,7 @@ Les seuils sont des propositions à fixer avant de commencer.
 | Un client comprend en 5 secondes qu'il peut demander un devis ici | Montrer l'accueil 5 secondes à 5 personnes, puis demander « que peut-on faire ici ? » | 4 sur 5 citent le devis |
 | Des choix prédéfinis font aller plus loin qu'un formulaire vide | Observer 5 personnes de la première question à l'envoi | 4 sur 5 terminent sans aide |
 | La première lecture donne confiance | Demander « qu'est-ce que ce panneau vous apprend ? » | 3 sur 5 citent un point utile |
-| La question du budget ne fait pas fuir | Comparer les demandes reçues avec et sans budget renseigné | Moins de la moitié la passent |
+| L'estimation ne fait pas fuir | Montrer le parcours à 5 personnes et noter qui s'arrête au prix | 4 sur 5 vont au formulaire |
 | Les recruteurs trouvent leur chemin | Donner la consigne « proposez-lui un poste » à 3 recruteurs | 3 sur 3 y arrivent en moins d'une minute |
 
 ## Ce qu'il reste à faire
@@ -68,7 +68,7 @@ Version jugée : celle en ligne avant cette refonte.
 
 **À corriger, par ordre d'importance**
 1. Le bouton Précédent du navigateur quittait le site en plein devis. Chaque question est maintenant une étape de l'historique.
-2. L'expérience Qualiconsult était un paragraphe de sigles. Elle devient six problèmes de client, chacun avec ce qui a été fait.
+2. L'expérience professionnelle était un paragraphe de sigles. Elle devient six problèmes de client, chacun avec ce qui a été fait.
 3. Les projets se regardaient. Ils s'essaient : quatre démos utilisables.
 4. Sur ordinateur, la moitié droite était vide. La première démo l'occupe.
 5. L'IA n'existait nulle part dans l'offre. Elle a son besoin et ses questions, dont celle des données confiées.
@@ -78,3 +78,10 @@ Version jugée : celle en ligne avant cette refonte.
 - Après l'envoi, Précédent ramène à un accueil propre, pas à une demande déjà partie.
 
 **Règle pour les démos :** données fictives, aucun écran ni dossier d'un employeur, et la démo de Sévée dit qu'elle n'appelle pas l'IA.
+
+## Troisième passe : parler à tout le monde
+
+- Aucun employeur ni logiciel de niche n'est nommé : on parle de secteur (BTP, contrôle technique) et de besoin (BI, extraction de données).
+- Le devis affiche une fourchette de prix, calculée par `src/quote/prices.js`. La question du budget disparaît.
+- Les mots-clés sont surlignés (`**mot**` dans les textes).
+- Les retours clients décrivent des missions réelles. Une citation ne s'ajoute qu'avec les mots et l'accord du client ; aucun avis n'est inventé.

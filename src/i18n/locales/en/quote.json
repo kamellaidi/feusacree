@@ -1,10 +1,10 @@
 {
   "title": "Your work, turned into a tool.",
-  "intro": "I'm Kamel Laidi. I start from the way you work, then build the application, automation or AI agent that saves you time.",
+  "intro": "I'm Kamel Laidi. I create the **website**, **application**, **automation** or **AI agent** that saves you time. A few questions, and you see a **price estimate**.",
   "see_projects": "Try the demos",
   "write": {
     "label": "Or describe it in one sentence",
-    "placeholder": "E.g. move our paper forms to tablets",
+    "placeholder": "E.g. a website for my hair salon",
     "submit": "Analyse"
   },
   "nav": {
@@ -22,10 +22,10 @@
     "need": {
       "label": "What do you need?",
       "options": {
-        "tool": "Digitalise a process",
-        "ai": "Put AI to work",
-        "data": "Connect my tools and data",
-        "lead": "Get support on a project",
+        "tool": "Save time every day",
+        "ai": "Use AI",
+        "data": "Track my figures",
+        "lead": "Get support",
         "app": "Create an application",
         "site": "Create a website",
         "unsure": "I'm not sure yet",
@@ -73,6 +73,7 @@
     "toolPain": {
       "label": "What is costing you time?",
       "options": {
+        "books": "Keeping my accounts",
         "reports": "Writing reports",
         "reentry": "Retyping the same data",
         "forms": "Collecting data in the field",
@@ -84,11 +85,10 @@
       "label": "What do you work with today?",
       "options": {
         "excel": "Excel",
-        "sap": "SAP",
-        "sql": "A SQL database",
-        "daxium": "Daxium",
+        "sql": "A database",
         "other": "Other software",
-        "nothing": "Paper"
+        "nothing": "Paper",
+        "erp": "Management software"
       }
     },
     "dataGoal": {
@@ -104,10 +104,10 @@
       "label": "Where is your data?",
       "options": {
         "excel": "In Excel",
-        "sap": "In SAP",
-        "sql": "In a SQL database",
+        "sql": "In a database",
         "api": "In online software",
-        "nothing": "I don't know"
+        "nothing": "I don't know",
+        "erp": "In management software"
       }
     },
     "leadPhase": {
@@ -121,7 +121,7 @@
     "leadTeam": {
       "label": "Who needs coordinating?",
       "options": {
-        "it": "The IT department",
+        "it": "The IT team",
         "field": "Field teams",
         "vendors": "Contractors",
         "management": "Management"
@@ -162,16 +162,6 @@
         "flexible": "No set date"
       }
     },
-    "budget": {
-      "label": "What budget do you have in mind?",
-      "options": {
-        "under1": "Under €1,000",
-        "from1to3": "€1,000 to €3,000",
-        "from3to10": "€3,000 to €10,000",
-        "over10": "Over €10,000",
-        "unknown": "Let's work it out"
-      }
-    },
     "aiTask": {
       "label": "Which task should it take on?",
       "options": {
@@ -190,24 +180,25 @@
         "personal": "Personal data",
         "unknown": "I don't know"
       }
+    },
+    "siteSize": {
+      "label": "How big?",
+      "options": {
+        "one": "A single page",
+        "few": "2 to 5 pages",
+        "many": "More than 5 pages"
+      }
     }
   },
   "analysis": {
-    "title": "First reading",
+    "title": "Your estimate",
     "reading": "You wrote: “{{text}}”",
     "edit": "Edit: {{label}}",
-    "size": {
-      "small": "Light project",
-      "medium": "Medium-sized project",
-      "large": "Substantial project"
-    },
-    "size_note": "Automatic estimate based on your answers. The priced quote comes from me.",
+    "size_note": "Based on your answers, with no commitment. I confirm the exact price after reading your request.",
     "projects": "A similar project",
-    "tech": "Likely technologies",
     "points_title": "To clarify together",
     "warnings": {
-      "tightDeadline": "The scope is broad for an immediate start: a smaller first version would be quicker.",
-      "tightBudget": "The scope probably exceeds this budget: we would pick the essentials first."
+      "tightDeadline": "The scope is broad for an immediate start: a smaller first version would be quicker."
     },
     "points": {
       "shop": "Number of products and payment methods",
@@ -224,8 +215,6 @@
       "forms": "How many people work in the field",
       "planning": "How you assign your teams",
       "files": "Where the files are stored",
-      "sap": "Possible access to your SAP environment",
-      "daxium": "Daxium forms already in place",
       "connect": "The list of sources to connect",
       "dashboard": "The three figures you check first",
       "clean": "The most frequent errors",
@@ -244,25 +233,29 @@
       "sort": "A few sample documents and the expected sorting",
       "write": "An example of a good text",
       "search": "Where the information lives today",
-      "chain": "The steps a person must approve"
-    }
+      "chain": "The steps a person must approve",
+      "erp": "The name of your software and your access",
+      "books": "How you keep your accounts today"
+    },
+    "estimate": "Between {{low}} and {{high}}"
   },
   "contact": {
-    "title": "Where should I send the quote?",
+    "title": "Where can I reply?",
     "title_hire": "How can I reach you?",
     "name": "Name",
     "email": "Email",
     "phone": "Phone (optional)",
     "message": "Anything to add? (optional)",
     "privacy": "Your details are only used to answer this request.",
-    "submit": "Request my quote",
+    "submit": "Send my request",
     "submit_hire": "Send my proposal",
     "sending": "Sending…",
     "errors": {
       "name": "Enter your name.",
       "email": "Enter a full email address, for example name@domain.com."
     },
-    "failed": "The request did not go through. Your answers are kept: try again, or copy the request and send it to me on LinkedIn."
+    "failed": "The request did not go through. Your answers are kept: try again, or copy the request and send it to me on LinkedIn.",
+    "estimate": "Your estimate:"
   },
   "copy": {
     "action": "Copy my request",
@@ -279,7 +272,8 @@
     "subject": "Quote request: {{need}}",
     "subject_hire": "Job proposal",
     "reference": "Reference project",
-    "sentence": "Description"
+    "sentence": "Description",
+    "estimate": "Estimate shown"
   },
   "hiring": "Hiring?",
   "resume": "Resume my request"

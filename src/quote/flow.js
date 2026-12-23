@@ -1,19 +1,21 @@
+import { BASE, OPTIONS } from './prices.js';
+
 // Logique du devis : fonctions pures, sans React ni texte affiché.
 // Les libellés sont dans i18n/locales/*/quote.json, sous les mêmes clés.
 
 const single = (id, options) => ({ id, options, multi: false });
 const multi = (id, options) => ({ id, options, multi: true });
 
-export const NEEDS = ['tool', 'ai', 'data', 'lead', 'app', 'site', 'unsure', 'hire'];
+export const NEEDS = ['site', 'app', 'tool', 'ai', 'data', 'lead', 'unsure', 'hire'];
 // Les recruteurs ont leur propre lien : ce n'est pas un besoin de client.
 const CLIENT_NEEDS = NEEDS.filter((need) => need !== 'hire');
 
 const DEADLINE = single('deadline', ['asap', 'quarter', 'later', 'flexible']);
-const BUDGET = single('budget', ['under1', 'from1to3', 'from3to10', 'over10', 'unknown']);
 
 const BRANCHES = {
   site: [
     single('siteGoal', ['showcase', 'shop', 'booking', 'redesign']),
+    single('siteSize', ['one', 'few', 'many']),
     multi('siteReady', ['logo', 'texts', 'photos', 'domain', 'nothing']),
   ],
   app: [
@@ -21,8 +23,8 @@ const BRANCHES = {
     multi('appFeatures', ['accounts', 'payment', 'calendar', 'admin', 'api', 'offline']),
   ],
   tool: [
-    multi('toolPain', ['reports', 'reentry', 'forms', 'planning', 'files']),
-    multi('toolStack', ['excel', 'sap', 'sql', 'daxium', 'other', 'nothing']),
+    multi('toolPain', ['books', 'reports', 'reentry', 'forms', 'planning', 'files']),
+    multi('toolStack', ['excel', 'erp', 'sql', 'other', 'nothing']),
   ],
   ai: [
     multi('aiTask', ['answer', 'sort', 'write', 'search', 'chain']),
@@ -30,7 +32,7 @@ const BRANCHES = {
   ],
   data: [
     multi('dataGoal', ['dashboard', 'connect', 'clean', 'autoReport']),
-    multi('dataSource', ['excel', 'sap', 'sql', 'api', 'nothing']),
+    multi('dataSource', ['excel', 'erp', 'sql', 'api', 'nothing']),
   ],
   lead: [
     single('leadPhase', ['framing', 'running', 'stuck']),
@@ -49,8 +51,7 @@ const EXCLUSIVE = 'nothing';
 export const getQuestions = (need) => {
   const first = single('need', CLIENT_NEEDS);
   if (!BRANCHES[need]) return [first];
-  const common = need === 'hire' ? [DEADLINE] : [DEADLINE, BUDGET];
-  return [first, ...BRANCHES[need], ...common];
+  return [first, ...BRANCHES[need], DEADLINE];
 };
 
 export const toggleOption = (current = [], option) => {
@@ -77,11 +78,12 @@ const normalize = (text) =>
 const RULES = [
   [/\b(recrut|embauch|cdi\b|cdd\b|poste\b|hiring|recruit|job\b)/, { need: 'hire' }],
   [/(?<!['’])\b(ia\b|ai\b|intelligence artificielle|artificial intelligence|agents? (autonome|conversationnel)|chatbot|chatgpt|gpt|claude|llm)/, { need: 'ai' }],
+  [/\b(comptabilite|compta|comptes\b|factur|accounting|invoic|bookkeeping)/, { need: 'tool', toolPain: ['books'] }],
   [/\b(tableaux? de bord|dashboard|reporting|statistiques?|kpi|power ?bi|analytics)/, { need: 'data', dataGoal: ['dashboard'] }],
   [/\b(boutique|e-?commerce|vendre|vente en ligne|online (shop|store)|sell)/, { need: 'site', siteGoal: 'shop' }],
   [/\b(refonte|refaire (mon|notre|le) site|redesign)/, { need: 'site', siteGoal: 'redesign' }],
   [/\b(app(li|lication)?s? mobiles?|mobile apps?|iphone|android|ios)\b/, { need: 'app', appPlatform: 'mobile' }],
-  [/\b(automatis|automat|excel|ressaisi|rapports?\b|formulaires?|daxium|logiciel|outil|spreadsheet|reports?\b|papier|paper\b|digitalis|numeris|process)/, { need: 'tool' }],
+  [/\b(automatis|automat|excel|ressaisi|rapports?\b|formulaires?|logiciel|outil|spreadsheet|reports?\b|papier|paper\b|digitalis|numeris|process)/, { need: 'tool' }],
   [/\b(appli|application|app|saas|plateforme|platform)\b/, { need: 'app' }],
   [/\b(piloter|pilotage|chef de projet|coordonner|coordination|project manage)/, { need: 'lead' }],
   [/\b(reservation|rendez-vous|booking)/, { need: 'site', siteGoal: 'booking' }],
@@ -96,26 +98,16 @@ export const readSentence = (text) => {
 
 /* ---------- Première analyse ---------- */
 
-const BASE_WEIGHT = { site: 1, app: 3, tool: 2, data: 2, ai: 2 };
-const WEIGHTS = {
-  shop: 2, booking: 1, both: 2,
-  accounts: 1, payment: 1, calendar: 1, admin: 1, api: 1, offline: 1,
-  reports: 1, reentry: 1, forms: 1, planning: 1, files: 1,
-  dashboard: 1, connect: 1, clean: 1, autoReport: 1,
-  answer: 1, sort: 1, write: 1, search: 1, chain: 2, personal: 1,
-};
-
 const flat = (answers) => Object.values(answers).flat().filter(Boolean);
 
-const getSize = (answers) => {
-  const base = BASE_WEIGHT[answers.need];
-  const scoping = BRANCHES[answers.need]?.[0].id;
-  const detail = BRANCHES[answers.need]?.[1]?.id;
-  if (!base || !(isAnswered(answers[scoping]) || isAnswered(answers[detail]))) return null;
-  const score = base + flat({ a: answers[scoping], b: answers[detail] })
-    .reduce((sum, option) => sum + (WEIGHTS[option] ?? 0), 0);
-  if (score <= 2) return 'small';
-  return score <= 4 ? 'medium' : 'large';
+// Fourchette de prix, dès que la première question du parcours a sa réponse.
+export const getEstimate = (answers) => {
+  const base = BASE[answers.need];
+  if (!base || !isAnswered(answers[BRANCHES[answers.need][0].id])) return null;
+  const extras = BRANCHES[answers.need].flatMap(({ id }) =>
+    [answers[id]].flat().map((option) => OPTIONS[id]?.[option] ?? [0, 0]));
+  const [low, high] = [base, ...extras].reduce(([l, h], [dl, dh]) => [l + dl, h + dh], [0, 0]);
+  return { low, high };
 };
 
 // Identifiants des démos (demos.json) : uniquement des projets visibles sur la page.
@@ -126,20 +118,11 @@ const PROJECTS_BY_ANSWER = {
   showcase: 'sahla', web: 'sahla', hybrid: 'assistant',
 };
 
-const TECH_BY_ANSWER = {
-  site: ['React'], shop: ['Node.js', 'PostgreSQL'], booking: ['Node.js', 'PostgreSQL'],
-  web: ['React', 'Node.js'], mobile: ['React Native'], both: ['React Native', 'Next.js'],
-  tool: ['JavaScript', 'API REST'], forms: ['Daxium', 'Webhooks'], planning: ['Laravel'],
-  sap: ['SAP HANA'], sql: ['SQL Server'], daxium: ['Daxium', 'Webhooks'],
-  ai: ['Node.js', 'API LLM'], search: ['PostgreSQL'], chain: ['Webhooks'],
-  data: ['SQL'], dashboard: ['SAP Analytics Cloud'], api: ['API REST'],
-};
-
 // Chaque clé correspond à une phrase « à préciser ensemble » dans quote.json.
 const POINTS = [
-  'personal', 'internal', 'answer', 'sort', 'write', 'search', 'chain',
+  'books', 'personal', 'internal', 'answer', 'sort', 'write', 'search', 'chain',
   'shop', 'booking', 'redesign', 'nothingReady', 'mobile', 'both', 'accounts', 'payment',
-  'offline', 'reports', 'reentry', 'forms', 'planning', 'files', 'sap', 'daxium', 'connect',
+  'offline', 'reports', 'reentry', 'forms', 'planning', 'files', 'erp', 'connect',
   'dashboard', 'clean', 'stuck', 'framing', 'vendors', 'silos', 'idea', 'time', 'visibility',
   'dev', 'hybrid',
 ];
@@ -149,19 +132,16 @@ const unique = (list) => [...new Set(list)];
 export const analyze = (answers, reference = null) => {
   if (!answers.need) return null;
   const given = flat(answers);
-  const size = getSize(answers);
+  const estimate = getEstimate(answers);
   const facts = isAnswered(answers.siteReady) && answers.siteReady.includes(EXCLUSIVE)
     ? [...given, 'nothingReady']
     : given;
 
-  const warnings = [];
-  if (size === 'large' && answers.deadline === 'asap') warnings.push('tightDeadline');
-  if (size === 'large' && ['under1', 'from1to3'].includes(answers.budget)) warnings.push('tightBudget');
+  const warnings = estimate?.low >= 3000 && answers.deadline === 'asap' ? ['tightDeadline'] : [];
 
   return {
-    size,
+    estimate,
     projects: unique([reference, ...given.map((o) => PROJECTS_BY_ANSWER[o])].filter(Boolean)).slice(0, 2),
-    tech: answers.need === 'hire' ? [] : unique(given.flatMap((o) => TECH_BY_ANSWER[o] ?? [])).slice(0, 5),
     points: POINTS.filter((p) => facts.includes(p)).slice(0, 3),
     warnings,
   };

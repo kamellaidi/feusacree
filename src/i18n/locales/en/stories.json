@@ -1,0 +1,17 @@
+{
+  "title": "They trusted me",
+  "items": {
+    "mohand": {
+      "name": "Mohand L.",
+      "job": "Self-employed taxi driver",
+      "need": "He wanted to **manage his accounts** and keep his paperwork up to date.",
+      "done": "I built him an application that **reconciles his accounts with his bookkeeping**, can be checked **in real time** and **fills in his documents automatically**."
+    },
+    "soufiane": {
+      "name": "Soufiane C.",
+      "job": "Job seeker, CV to redo",
+      "need": "He needed a **new CV**.",
+      "done": "He rebuilt it with **Sévée**, my application that adapts a CV to each job ad. You can try it above."
+    }
+  }
+}

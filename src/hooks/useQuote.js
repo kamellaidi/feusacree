@@ -96,9 +96,9 @@ export const useQuote = () => {
       return { ...s, answers: { ...s.answers, [question.id]: toggleOption(s.answers[question.id], option) } };
     }
     if (question.id === 'need' && option !== s.answers.need) {
-      // Le besoin change : seules les réponses communes restent valables.
-      const { deadline, budget } = s.answers;
-      return { ...s, home: false, answers: { need: option, deadline, budget }, step: 1, returnTo: null };
+      // Le besoin change : seule la réponse commune reste valable.
+      const { deadline } = s.answers;
+      return { ...s, home: false, answers: { need: option, deadline }, step: 1, returnTo: null };
     }
     return {
       ...s,
