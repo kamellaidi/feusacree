@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { analyze, getProgress, getQuestions, readSentence } from '../../quote/flow';
-import AssistantDemo from '../Demos/AssistantDemo';
+import SheetDemo from '../Demos/SheetDemo';
 import Marked from '../Marked';
 import Fire from '../Fire/Fire';
 import Question from './Question';
@@ -95,7 +95,7 @@ const Quote = ({ quote }) => {
         )}
       </div>
 
-      {!started && <AssistantDemo />}
+      {!started && <SheetDemo />}
 
       {started && !sent && (
         <Reading

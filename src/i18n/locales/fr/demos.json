@@ -4,12 +4,12 @@
   "similar": "Demander un projet similaire",
   "open": "Ouvrir l’application",
   "items": {
-    "assistant": "Fiche de contrôle terrain et rapport automatique.",
+    "assistant": "L’outil que j’ai codé pour mon propre quotidien. Il m’aide à paramétrer des formulaires no-code, à écrire mes requêtes SQL plus vite et à retrouver des données dans une sauvegarde, photos comprises.",
     "sevee": "Une annonce, un CV réécrit pour elle. Plusieurs modèles d’IA se relaient, et un contrôle vérifie leur travail : ce qui manque est signalé, jamais inventé.",
     "locstore": "Une boutique de location. Elle connaît le stock jour par jour, donc elle ne loue jamais ce qui n’est plus là.",
     "sahla": "L’arabe algérien, écrit avec les chiffres du clavier. L’application compte plus de 2 300 mots, avec recherche instantanée."
   },
-  "assistant": {
+  "sheet": {
     "label": "Démo : fiche de contrôle terrain",
     "sheet": "Fiche de visite",
     "place": "Résidence des Tilleuls, exemple fictif",
@@ -29,6 +29,38 @@
     "signed_note": "La fiche est verrouillée : pas de doublon possible chez le client.",
     "sign": "Signer le rapport",
     "again": "Refaire une fiche"
+  },
+  "assistant": {
+    "note": "Démo simplifiée, avec des données fictives.",
+    "choose": "Choisir une tâche",
+    "form": {
+      "tab": "Formulaire no-code",
+      "request": "« Demander une photo quand un point est à corriger. »",
+      "rule": "SI contrôle = \"À corriger\"\nALORS afficher Photo, obligatoire",
+      "state": "Le point est à corriger",
+      "shown": "Le champ Photo s’affiche, il est obligatoire.",
+      "hidden": "Le champ Photo reste masqué."
+    },
+    "sql": {
+      "tab": "Requête SQL",
+      "request": "« Quels dossiers attendent depuis trop longtemps ? »",
+      "choose": "Choisir un délai",
+      "days_one": "{{count}} jour",
+      "days_other": "{{count}} jours",
+      "found_one": "{{count}} dossier trouvé",
+      "found_other": "{{count}} dossiers trouvés"
+    },
+    "backup": {
+      "tab": "Sauvegarde",
+      "request": "« Récupérer les fiches restées sur un téléphone. »",
+      "read": "Lire la sauvegarde",
+      "again": "Recommencer",
+      "waiting": "Le fichier n’est pas encore lu.",
+      "found_one": "{{count}} fiche récupérée",
+      "found_other": "{{count}} fiches récupérées",
+      "photos_one": "{{count}} photo",
+      "photos_other": "{{count}} photos"
+    }
   },
   "sevee": {
     "note": "Exemple préparé à l’avance, sans appel à l’IA. L’application, elle, est en ligne.",

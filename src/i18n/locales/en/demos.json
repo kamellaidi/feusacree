@@ -4,12 +4,12 @@
   "similar": "Request a similar project",
   "open": "Open the application",
   "items": {
-    "assistant": "Field inspection sheet with an automatic report.",
+    "assistant": "The tool I coded for my own daily work. It helps me set up no-code forms, write my SQL queries faster and find data in a backup, photos included.",
     "sevee": "One job ad, one CV rewritten for it. Several AI models take turns and a check reviews their work: gaps are flagged, never made up.",
     "locstore": "A rental shop. It knows the stock day by day, so it never rents out what is already gone.",
     "sahla": "Algerian Arabic, written with the digits of your keyboard. The application holds over 2,300 words, with instant search."
   },
-  "assistant": {
+  "sheet": {
     "label": "Demo: field inspection sheet",
     "sheet": "Visit sheet",
     "place": "Résidence des Tilleuls, fictional example",
@@ -29,6 +29,38 @@
     "signed_note": "The sheet is locked: the client cannot receive a duplicate.",
     "sign": "Sign the report",
     "again": "Fill in another sheet"
+  },
+  "assistant": {
+    "note": "Simplified demo, with fictional data.",
+    "choose": "Choose a task",
+    "form": {
+      "tab": "No-code form",
+      "request": "“Ask for a photo when an item needs fixing.”",
+      "rule": "IF check = \"To fix\"\nTHEN show Photo, required",
+      "state": "The item needs fixing",
+      "shown": "The Photo field appears and is required.",
+      "hidden": "The Photo field stays hidden."
+    },
+    "sql": {
+      "tab": "SQL query",
+      "request": "“Which files have been waiting too long?”",
+      "choose": "Choose a delay",
+      "days_one": "{{count}} day",
+      "days_other": "{{count}} days",
+      "found_one": "{{count}} file found",
+      "found_other": "{{count}} files found"
+    },
+    "backup": {
+      "tab": "Backup",
+      "request": "“Recover the records left on a phone.”",
+      "read": "Read the backup",
+      "again": "Start again",
+      "waiting": "The file has not been read yet.",
+      "found_one": "{{count}} record recovered",
+      "found_other": "{{count}} records recovered",
+      "photos_one": "{{count}} photo",
+      "photos_other": "{{count}} photos"
+    }
   },
   "sevee": {
     "note": "Example prepared in advance, with no AI call. The application itself is online, in French.",

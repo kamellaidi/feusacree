@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { PROJECTS } from '../../demos/logic';
+import AssistantDemo from './AssistantDemo';
 import SeveeDemo from './SeveeDemo';
 import LocstoreDemo from './LocstoreDemo';
 import SahlaDemo from './SahlaDemo';
@@ -7,6 +8,7 @@ import './demos.css';
 
 // `need` pré-remplit une demande similaire.
 const DEMOS = [
+  { id: 'assistant', Demo: AssistantDemo, need: { need: 'tool' } },
   { id: 'sevee', Demo: SeveeDemo, need: { need: 'ai' }, url: 'https://cvtailor.fr/' },
   { id: 'locstore', Demo: LocstoreDemo, need: { need: 'site', siteGoal: 'booking' } },
   { id: 'sahla', Demo: SahlaDemo, need: { need: 'app', appPlatform: 'web' }, url: 'https://sahla-dz.vercel.app/' },
