@@ -1,9 +1,9 @@
 .stories { padding: var(--section) var(--gutter) 0; }
 .stories > * { max-width: var(--container); margin-inline: auto; }
 .stories-list { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-5); margin-top: var(--space-7); }
-.stories article { padding: clamp(1.25rem, 3vw, 2.5rem); border-radius: var(--radius); background: var(--plum); }
+.stories article { padding: clamp(1.25rem, 3vw, 2.5rem); border-radius: var(--radius); background: var(--surface); }
 .stories article p { max-width: 52ch; }
-.stories .story-job { margin: var(--space-1) 0 var(--space-4); color: var(--flame); }
+.stories .story-job { margin: var(--space-1) 0 var(--space-4); color: var(--accent); }
 .stories article p + p { margin-top: var(--space-3); }
 .stories blockquote { margin: var(--space-5) 0 0; font-family: var(--font-display); font-size: var(--text-lg); }
 

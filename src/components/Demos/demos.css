@@ -14,7 +14,7 @@
 .demo-text p { max-width: 44ch; margin-top: var(--space-3); }
 .demo-text .demo-note { color: var(--ink-soft); font-size: var(--text-sm); }
 .demo-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-5); margin-top: var(--space-5); }
-.demos .demo-actions .button-primary { background: var(--ink); color: var(--glow); }
+.demos .demo-actions .button-primary { background: var(--ink); color: var(--page); }
 .demos .demo-actions .button-primary:hover { background: var(--ink-soft); }
 .demos .demo-actions .text-link { color: var(--ink); }
 
@@ -76,7 +76,7 @@
   .demos article { grid-template-columns: minmax(0, 1fr); margin-top: var(--space-7); }
 }
 
-/* Assistant métier : une feuille posée dans la nuit, à côté du feu */
+/* Assistant métier : une feuille blanche à côté du feu */
 .sheet {
   align-self: start;
   width: 100%;
@@ -84,9 +84,9 @@
   justify-self: end;
   padding: var(--space-5);
   border-radius: 3px;
-  background: #fffaf6;
+  background: #fff;
   color: var(--ink);
-  box-shadow: 0 24px 60px rgb(244 120 170 / 0.16);
+  box-shadow: 0 20px 50px rgb(120 20 65 / 0.18);
 }
 
 .sheet :focus-visible { outline-color: var(--ink); }
