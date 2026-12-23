@@ -7,7 +7,7 @@ Méthode : lecture du code, captures ordinateur (1440 px) et iPhone 13, axe-core
 
 | Gravité | Constat | Skill | Correction |
 |---|---|---|---|
-| Critique | L'adresse canonique désignait `kamellaidi.github.io`, alors que le site est sur `feusacree.vercel.app` | seo-audit | Adresse corrigée partout |
+| Critique | L'adresse canonique désignait `kamellaidi.github.io`, alors que le site est sur `kamellaidi.vercel.app` | seo-audit | Adresse corrigée partout |
 | Critique | La langue suivait le navigateur : un robot en anglais voyait la page anglaise à l'adresse française | seo-audit | Français par défaut, anglais sur `/?lng=en` |
 | Critique | 5 projets montraient des captures de code corrompues (`color:#ce9178">` visible) sous l'onglet « Interface » | design-everyday-things | Images retirées, vrai code affiché |
 | Critique | Les cartes de projet étaient des `<div>` : impossibles à ouvrir au clavier | a11y-check | Vrais boutons, fenêtre `<dialog>` native |
