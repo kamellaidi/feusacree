@@ -1,0 +1,92 @@
+{
+  "title": "Try before you ask",
+  "intro": "No screenshots: use them. Each demo recreates the main gesture of an application I built.",
+  "similar": "Request a similar project",
+  "open": "Open the application",
+  "items": {
+    "assistant": "Field inspection sheet with an automatic report.",
+    "sevee": "One job ad, one CV rewritten for it. Several AI models take turns and a check reviews their work: gaps are flagged, never made up.",
+    "locstore": "A rental shop. It knows the stock day by day, so it never rents out what is already gone.",
+    "sahla": "Algerian Arabic, written with the digits of your keyboard. The application holds over 2,300 words, with instant search."
+  },
+  "assistant": {
+    "label": "Demo: field inspection sheet",
+    "sheet": "Visit sheet",
+    "place": "Résidence des Tilleuls, fictional example",
+    "points": {
+      "lighting": "Emergency lighting",
+      "doors": "Fire doors",
+      "extinguishers": "Extinguishers"
+    },
+    "ok": "Compliant",
+    "ko": "To fix",
+    "blocked": "Report blocked",
+    "ready": "Report ready",
+    "signed": "Report signed",
+    "missing": "One check is missing: {{points}}.",
+    "to_fix": "To fix: {{points}}.",
+    "all_good": "Every point is compliant.",
+    "signed_note": "The sheet is locked: the client cannot receive a duplicate.",
+    "sign": "Sign the report",
+    "again": "Fill in another sheet"
+  },
+  "sevee": {
+    "note": "Example prepared in advance, with no AI call. The application itself is online, in French.",
+    "choose": "Choose a job ad",
+    "offers": {
+      "shop": "Job ad: shop",
+      "hotel": "Job ad: hotel"
+    },
+    "person": "Léa Martin",
+    "titles": {
+      "shop": "Shop manager",
+      "hotel": "Receptionist"
+    },
+    "lines": {
+      "trained": "Trained three sales assistants",
+      "till": "Opened the shop and ran the till",
+      "welcome": "Welcomed 80 customers a day",
+      "english": "Fluent English at the counter"
+    },
+    "missing": {
+      "shop": "Asked for in the ad, missing from the CV: staff scheduling.",
+      "hotel": "Asked for in the ad, missing from the CV: booking software."
+    }
+  },
+  "locstore": {
+    "note": "Shop recreated here with fictional stock.",
+    "product": "Trailer",
+    "price": "{{price}} per day",
+    "hint": "Pick the first day, then the last.",
+    "day_one": "{{date}}, {{count}} available",
+    "day_other": "{{date}}, {{count}} available",
+    "day_full": "{{date}}, fully booked",
+    "available_one": "{{count}} available on these dates",
+    "available_other": "{{count}} available on these dates",
+    "less": "One trailer fewer",
+    "more": "One more trailer",
+    "total_one": "{{total}} for {{count}} day",
+    "total_other": "{{total}} for {{count}} days",
+    "add": "Add to cart",
+    "added": "Added to cart"
+  },
+  "sahla": {
+    "note": "Tap a digit: each one stands for a sound the French alphabet does not have.",
+    "choose": "Choose a digit",
+    "letter": "{{digit}} reads",
+    "words": {
+      "3": "Why",
+      "5": "My brother",
+      "7": "Milk",
+      "8": "Gazelle",
+      "9": "Coffee"
+    },
+    "sounds": {
+      "3": "a guttural sound",
+      "5": "like the Spanish jota",
+      "7": "a deep breath",
+      "8": "a rolled French r",
+      "9": "a k from the back of the throat"
+    }
+  }
+}

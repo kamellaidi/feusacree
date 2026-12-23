@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { Pencil } from 'lucide-react';
 import { isAnswered } from '../../quote/flow';
 import { answerLabels } from '../../quote/summary';
-import { getProject } from '../../data';
+import { PROJECTS } from '../../demos/logic';
 
 const Reading = ({ analysis, answers, sentence, questions, onEdit }) => {
   const { t } = useTranslation('quote');
@@ -39,7 +39,7 @@ const Reading = ({ analysis, answers, sentence, questions, onEdit }) => {
         {projects.length > 0 && (
           <div>
             <dt>{t('analysis.projects')}</dt>
-            <dd>{projects.map((id) => getProject(id).title).join(', ')}</dd>
+            <dd>{projects.map((id) => PROJECTS[id]).join(', ')}</dd>
           </div>
         )}
         {tech.length > 0 && (

@@ -1,10 +1,10 @@
 {
-  "title": "Un clic, une demande de devis.",
-  "intro": "Kamel Laidi, chef de projet et développeur full stack. Je cadre votre projet, puis je le code.",
-  "see_projects": "Voir les projets réalisés",
+  "title": "Votre métier, transformé en outil.",
+  "intro": "Je suis Kamel Laidi. Je pars de votre façon de travailler, puis je construis l’application, l’automatisation ou l’agent IA qui vous fait gagner du temps.",
+  "see_projects": "Essayer les démos",
   "write": {
     "label": "Ou décrivez-le en une phrase",
-    "placeholder": "Ex. : automatiser nos rapports Excel",
+    "placeholder": "Ex. : passer nos fiches papier sur tablette",
     "submit": "Analyser"
   },
   "nav": {
@@ -15,17 +15,19 @@
     "skip": "Passer",
     "finish": "Aller directement à l’envoi",
     "restart": "Recommencer",
-    "multi": "Plusieurs choix possibles"
+    "multi": "Plusieurs choix possibles",
+    "home": "Accueil"
   },
   "questions": {
     "need": {
       "label": "De quoi avez-vous besoin ?",
       "options": {
-        "site": "Un site web",
-        "app": "Une application",
-        "tool": "Un outil interne",
-        "data": "Des tableaux de bord",
-        "lead": "Un chef de projet",
+        "tool": "Digitaliser un process",
+        "ai": "Mettre l’IA au travail",
+        "data": "Relier mes outils et mes données",
+        "lead": "Être accompagné sur un projet",
+        "app": "Créer une application",
+        "site": "Créer un site web",
         "unsure": "Je ne sais pas encore",
         "hire": "Je recrute"
       }
@@ -169,6 +171,25 @@
         "over10": "Plus de 10 000 €",
         "unknown": "À définir ensemble"
       }
+    },
+    "aiTask": {
+      "label": "Quelle tâche voulez-vous lui confier ?",
+      "options": {
+        "answer": "Répondre à des demandes",
+        "sort": "Lire et trier des documents",
+        "write": "Rédiger des textes ou des rapports",
+        "search": "Retrouver une information",
+        "chain": "Enchaîner des étapes entre plusieurs outils"
+      }
+    },
+    "aiData": {
+      "label": "Quelles données verra-t-elle ?",
+      "options": {
+        "public": "Des données publiques",
+        "internal": "Des documents internes",
+        "personal": "Des données personnelles",
+        "unknown": "Je ne sais pas"
+      }
     }
   },
   "analysis": {
@@ -181,7 +202,7 @@
       "large": "Projet conséquent"
     },
     "size_note": "Estimation automatique d’après vos réponses. Le devis chiffré vient de moi.",
-    "projects": "J’ai déjà réalisé",
+    "projects": "Un projet proche",
     "tech": "Technologies probables",
     "points_title": "À préciser ensemble",
     "warnings": {
@@ -216,7 +237,14 @@
       "time": "La tâche qui revient le plus souvent",
       "visibility": "Ce que vos clients doivent trouver",
       "dev": "Votre stack technique",
-      "hybrid": "L’équilibre entre pilotage et développement"
+      "hybrid": "L’équilibre entre pilotage et développement",
+      "personal": "Où les données personnelles peuvent être traitées",
+      "internal": "Qui a le droit de voir ces documents",
+      "answer": "Les questions qui reviennent le plus, et qui relit les réponses",
+      "sort": "Quelques documents types et le tri attendu",
+      "write": "Un exemple de texte réussi",
+      "search": "L’endroit où se trouve l’information aujourd’hui",
+      "chain": "Les étapes où une personne doit valider"
     }
   },
   "contact": {
@@ -252,5 +280,7 @@
     "subject_hire": "Proposition de recrutement",
     "reference": "Projet de référence",
     "sentence": "Description"
-  }
+  },
+  "hiring": "Vous recrutez ?",
+  "resume": "Reprendre ma demande"
 }

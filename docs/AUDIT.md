@@ -47,8 +47,34 @@ Les seuils sont des propositions à fixer avant de commencer.
 
 ## Ce qu'il reste à faire
 
-- Ajouter de vraies captures pour les six projets qui n'en ont pas.
-- Traduire en anglais les textes détaillés des fiches projet (les résumés le sont déjà).
 - Ajouter un CV à télécharger et, si possible, un témoignage client.
 - Faire un essai avec VoiceOver et sur un vrai iPhone.
 - Si le référencement devient un objectif : une page par service et un rendu HTML au build (le contenu dépend encore de JavaScript).
+
+## Deuxième passe : critique à la Steve Jobs
+
+Version jugée : celle en ligne avant cette refonte.
+
+**Verdict : pas fini (4/10).** Trois des sept points de contrôle passent : rien n'avait été retiré du catalogue, et les états secondaires n'étaient pas au niveau.
+
+**La seule chose à réussir :** qu'un dirigeant se dise « il a compris mon métier » avant de cliquer.
+
+**Promesse tenue ?** Non. « Un clic, une demande de devis » parle du formulaire, pas du client.
+
+**À couper**
+- Sept projets sur neuf : des exercices jamais utilisés, qui affaiblissaient les vrais.
+- Toutes les captures, les extraits de code et leur visionneuse.
+- « Je recrute » au milieu des besoins clients : c'est devenu un lien à part.
+
+**À corriger, par ordre d'importance**
+1. Le bouton Précédent du navigateur quittait le site en plein devis. Chaque question est maintenant une étape de l'historique.
+2. L'expérience Qualiconsult était un paragraphe de sigles. Elle devient six problèmes de client, chacun avec ce qui a été fait.
+3. Les projets se regardaient. Ils s'essaient : quatre démos utilisables.
+4. Sur ordinateur, la moitié droite était vide. La première démo l'occupe.
+5. L'IA n'existait nulle part dans l'offre. Elle a son besoin et ses questions, dont celle des données confiées.
+
+**L'arrière du meuble**
+- Une phrase commençant par « J'ai » était comprise comme une demande d'IA : corrigé et testé.
+- Après l'envoi, Précédent ramène à un accueil propre, pas à une demande déjà partie.
+
+**Règle pour les démos :** données fictives, aucun écran ni dossier d'un employeur, et la démo de Sévée dit qu'elle n'appelle pas l'IA.

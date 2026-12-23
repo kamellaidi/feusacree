@@ -8,7 +8,7 @@
     "build": "vite build",
     "lint": "eslint src --ext js,jsx --report-unused-disable-directives --max-warnings 0",
     "preview": "vite preview",
-    "test": "node --test src/quote/flow.test.js"
+    "test": "node --test src/quote/flow.test.js src/demos/logic.test.js"
   },
   "dependencies": {
     "@fontsource-variable/schibsted-grotesk": "^5.3.1",

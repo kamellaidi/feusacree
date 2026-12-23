@@ -42,7 +42,7 @@ export const switchLanguage = () => {
   const url = new URL(window.location.href);
   if (next === 'en') url.searchParams.set('lng', 'en');
   else url.searchParams.delete('lng');
-  window.history.replaceState(null, '', url);
+  window.history.replaceState(window.history.state, '', url);
   return i18n.changeLanguage(next);
 };
 

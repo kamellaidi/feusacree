@@ -10,7 +10,15 @@ const Question = ({ headingRef, question, value, position, onChoose, onNext, onB
 
   return (
     <div className="step">
-      {position && <p className="step-position">{t('nav.step', position)}</p>}
+      {onBack && (
+        <div className="step-top">
+          <button type="button" className="button-quiet" onClick={onBack}>
+            <ArrowLeft size={18} aria-hidden="true" />
+            {t(position.current === 2 ? 'nav.home' : 'nav.back')}
+          </button>
+          <p className="step-position">{t('nav.step', position)}</p>
+        </div>
+      )}
       <h2 id="question-title" ref={headingRef} tabIndex={-1}>{t(`questions.${id}.label`)}</h2>
       {multi && <p className="step-hint" id="question-hint">{t('nav.multi')}</p>}
 
@@ -36,10 +44,6 @@ const Question = ({ headingRef, question, value, position, onChoose, onNext, onB
 
       {onBack && (
         <div className="step-actions">
-          <button type="button" className="button-quiet" onClick={onBack}>
-            <ArrowLeft size={18} aria-hidden="true" />
-            {t('nav.back')}
-          </button>
           <button type="button" className={answered ? 'button-primary' : 'button-secondary'} onClick={onNext}>
             {t(answered ? 'nav.next' : 'nav.skip')}
           </button>

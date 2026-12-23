@@ -1,0 +1,92 @@
+{
+  "title": "Essayez avant de demander",
+  "intro": "Pas de captures d’écran : manipulez. Chaque démo reprend le geste principal d’une application que j’ai construite.",
+  "similar": "Demander un projet similaire",
+  "open": "Ouvrir l’application",
+  "items": {
+    "assistant": "Fiche de contrôle terrain et rapport automatique.",
+    "sevee": "Une annonce, un CV réécrit pour elle. Plusieurs modèles d’IA se relaient, et un contrôle vérifie leur travail : ce qui manque est signalé, jamais inventé.",
+    "locstore": "Une boutique de location. Elle connaît le stock jour par jour, donc elle ne loue jamais ce qui n’est plus là.",
+    "sahla": "L’arabe algérien, écrit avec les chiffres du clavier. L’application compte plus de 2 300 mots, avec recherche instantanée."
+  },
+  "assistant": {
+    "label": "Démo : fiche de contrôle terrain",
+    "sheet": "Fiche de visite",
+    "place": "Résidence des Tilleuls, exemple fictif",
+    "points": {
+      "lighting": "Éclairage de sécurité",
+      "doors": "Portes coupe-feu",
+      "extinguishers": "Extincteurs"
+    },
+    "ok": "Conforme",
+    "ko": "À corriger",
+    "blocked": "Rapport bloqué",
+    "ready": "Rapport prêt",
+    "signed": "Rapport signé",
+    "missing": "Il manque un contrôle : {{points}}.",
+    "to_fix": "À corriger : {{points}}.",
+    "all_good": "Tous les points sont conformes.",
+    "signed_note": "La fiche est verrouillée : pas de doublon possible chez le client.",
+    "sign": "Signer le rapport",
+    "again": "Refaire une fiche"
+  },
+  "sevee": {
+    "note": "Exemple préparé à l’avance, sans appel à l’IA. L’application, elle, est en ligne.",
+    "choose": "Choisir une annonce",
+    "offers": {
+      "shop": "Annonce : boutique",
+      "hotel": "Annonce : hôtel"
+    },
+    "person": "Léa Martin",
+    "titles": {
+      "shop": "Responsable de boutique",
+      "hotel": "Réceptionniste"
+    },
+    "lines": {
+      "trained": "Formation de trois vendeurs",
+      "till": "Ouverture du magasin et tenue de caisse",
+      "welcome": "Accueil de 80 clients par jour",
+      "english": "Anglais courant au comptoir"
+    },
+    "missing": {
+      "shop": "Demandé par l’annonce, absent du parcours : gestion des plannings.",
+      "hotel": "Demandé par l’annonce, absent du parcours : logiciel de réservation."
+    }
+  },
+  "locstore": {
+    "note": "Boutique recréée ici avec un stock fictif.",
+    "product": "Remorque",
+    "price": "{{price}} par jour",
+    "hint": "Choisissez le premier jour, puis le dernier.",
+    "day_one": "{{date}}, {{count}} disponible",
+    "day_other": "{{date}}, {{count}} disponibles",
+    "day_full": "{{date}}, complet",
+    "available_one": "{{count}} disponible sur ces dates",
+    "available_other": "{{count}} disponibles sur ces dates",
+    "less": "Une remorque de moins",
+    "more": "Une remorque de plus",
+    "total_one": "{{total}} pour {{count}} jour",
+    "total_other": "{{total}} pour {{count}} jours",
+    "add": "Ajouter au panier",
+    "added": "Ajouté au panier"
+  },
+  "sahla": {
+    "note": "Touchez un chiffre : chacun remplace un son que l’alphabet français n’a pas.",
+    "choose": "Choisir un chiffre",
+    "letter": "Le {{digit}} se lit",
+    "words": {
+      "3": "Pourquoi",
+      "5": "Mon frère",
+      "7": "Lait",
+      "8": "Gazelle",
+      "9": "Café"
+    },
+    "sounds": {
+      "3": "un son guttural",
+      "5": "comme la jota espagnole",
+      "7": "un souffle profond",
+      "8": "un r grasseyé",
+      "9": "un k du fond de la gorge"
+    }
+  }
+}

@@ -1,19 +1,22 @@
 {
   "title": "Parcours",
   "qualiconsult": {
-    "title": "Chef de Projet & Développeur",
-    "company": "QUALICONSULT Sécurité",
+    "title": "Chef de projet technique et développeur",
+    "company": "Qualiconsult Sécurité",
     "period": "Depuis décembre 2022",
-    "axis_management_label": "Gestion de projet",
-    "axis_management_desc": "Pilotage de dossiers CEE et Sécurité Incendie : coordination DSI, terrain et prestataires, suivi COFRAC, reporting direction.",
-    "axis_dev_label": "Développement",
-    "axis_dev_desc": "Conception d'outils métier : formulaires dynamiques Daxium, automatisation via webhooks, bases SAP HANA et SQL Server, tableaux de bord SAP Analytics Cloud."
+    "description": "Je recueille le besoin sur le terrain, j’écris les spécifications, je développe, je fais la recette et je forme les utilisateurs. Je coordonne la DSI, la direction technique, les équipes terrain et les prestataires."
+  },
+  "sales": {
+    "title": "Commercial, puis attaché commercial",
+    "company": "Carrefour Voyages, Verdié Voyages, Visit Europe",
+    "period": "De 2015 à 2022",
+    "description": "Sept ans de vente et de relation client. J’y ai appris à écouter un besoin et à expliquer une offre à des gens qui n’ont pas le temps."
   },
   "oclock": {
-    "title": "Développeur Full Stack, Formation",
-    "company": "O'Clock",
+    "title": "Formation développeur web et mobile",
+    "company": "O’Clock",
     "period": "De février à septembre 2022",
-    "description": "Formation intensive 798h en développement web. Spécialisation React. RNCP Bac+2. Projet de fin d'études en équipe de 5 : application full stack livrée en mode Agile."
+    "description": "798 heures de formation intensive, titre RNCP de niveau 5."
   },
   "hire_title": "Vous recrutez ?",
   "hire_body": "Trois questions suffisent pour me proposer un poste ou une mission.",

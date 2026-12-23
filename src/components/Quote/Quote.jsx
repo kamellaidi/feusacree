@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { analyze, getProgress, getQuestions, readSentence } from '../../quote/flow';
+import AssistantDemo from '../Demos/AssistantDemo';
 import Fire from '../Fire/Fire';
 import Question from './Question';
 import ContactStep from './ContactStep';
@@ -10,14 +11,14 @@ import './quote.css';
 
 const Quote = ({ quote }) => {
   const { t } = useTranslation('quote');
-  const { answers, step, sent, reference, sentence } = quote;
+  const { answers, step, home, sent, reference, sentence } = quote;
   const [recipient, setRecipient] = useState(null);
   const headingRef = useRef(null);
   const mounted = useRef(false);
 
   const questions = getQuestions(answers.need);
   const question = questions[step];
-  const started = Boolean(answers.need);
+  const started = !home;
 
   // Chaque nouvelle étape reçoit le focus : clavier et lecteur d'écran suivent.
   useEffect(() => {
@@ -27,7 +28,7 @@ const Quote = ({ quote }) => {
     }
     headingRef.current?.focus({ preventScroll: true });
     headingRef.current?.scrollIntoView({ block: 'nearest' });
-  }, [step, sent, started, answers.need, reference]);
+  }, [step, sent, started, reference]);
 
   const handleSentence = (event) => {
     event.preventDefault();
@@ -58,8 +59,8 @@ const Quote = ({ quote }) => {
         position={started ? { current: step + 1, total: questions.length } : null}
         onChoose={(option) => quote.choose(question, option)}
         onNext={quote.next}
-        onBack={step > 0 ? quote.back : null}
-        onFinish={started && step > 0 ? quote.finish : null}
+        onBack={started ? quote.back : null}
+        onFinish={quote.finish}
       />
     );
   };
@@ -69,6 +70,10 @@ const Quote = ({ quote }) => {
       <div className="quote-main">
         <h1>{t('title')}</h1>
         {!started && <p className="quote-intro">{t('intro')}</p>}
+
+        {!started && answers.need && (
+          <button type="button" className="button-primary quote-resume" onClick={quote.resume}>{t('resume')}</button>
+        )}
 
         {renderStep()}
 
@@ -81,10 +86,15 @@ const Quote = ({ quote }) => {
                 <button type="submit" className="button-secondary">{t('write.submit')}</button>
               </div>
             </form>
-            <a className="text-link" href="#projets">{t('see_projects')}</a>
+            <div className="quote-links">
+              <a className="text-link" href="#demos">{t('see_projects')}</a>
+              <button type="button" className="text-link" onClick={() => quote.start({ need: 'hire' })}>{t('hiring')}</button>
+            </div>
           </>
         )}
       </div>
+
+      {!started && <AssistantDemo />}
 
       {started && !sent && (
         <Reading

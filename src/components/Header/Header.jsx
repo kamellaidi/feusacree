@@ -2,16 +2,17 @@ import { useTranslation } from 'react-i18next';
 import { switchLanguage } from '../../i18n';
 import './header.css';
 
-const Header = () => {
+const Header = ({ onHome }) => {
   const { t, i18n } = useTranslation();
   const otherLang = i18n.resolvedLanguage === 'en' ? 'fr' : 'en';
 
   return (
     <header className="header">
       <a className="skip-link" href="#devis">{t('nav.skip')}</a>
-      <a className="header-name" href="#devis" aria-label={t('nav.home')}>Kamel Laidi</a>
+      <a className="header-name" href="#devis" onClick={onHome} aria-label={t('nav.home')}>Kamel Laidi</a>
       <nav aria-label="Navigation">
-        <a href="#projets">{t('nav.projects')}</a>
+        <a href="#metier">{t('nav.cases')}</a>
+        <a href="#demos">{t('nav.demos')}</a>
         <a href="#parcours">{t('nav.background')}</a>
       </nav>
       <button type="button" className="header-lang" lang={otherLang} onClick={switchLanguage} aria-label={`${t('nav.switch_lang')}, ${t('nav.switch_label')}`}>

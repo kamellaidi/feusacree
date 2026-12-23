@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { ArrowLeft } from 'lucide-react';
 import { validateContact } from '../../quote/flow';
 import { buildSubject, buildSummary } from '../../quote/summary';
-import { getProject } from '../../data';
+import { PROJECTS } from '../../demos/logic';
 import CopyRequest from './CopyRequest';
 
 const CONTACT_API_URL = import.meta.env.VITE_CONTACT_API_URL;
@@ -27,7 +27,7 @@ const ContactStep = ({ headingRef, quote, onSent }) => {
   // La demande est toujours rédigée en français, quelle que soit la langue du visiteur.
   const tFr = i18n.getFixedT('fr', 'quote');
   const summary = buildSummary(tFr, {
-    answers, sentence, contact, referenceTitle: reference && getProject(reference).title,
+    answers, sentence, contact, referenceTitle: PROJECTS[reference],
   });
 
   const update = ({ target: { name, value } }) => {
@@ -73,7 +73,13 @@ const ContactStep = ({ headingRef, quote, onSent }) => {
 
   return (
     <form className="step contact-step" ref={formRef} onSubmit={submit} noValidate>
-      <p className="step-position">{t('nav.last')}</p>
+      <div className="step-top">
+        <button type="button" className="button-quiet" onClick={quote.back}>
+          <ArrowLeft size={18} aria-hidden="true" />
+          {t('nav.back')}
+        </button>
+        <p className="step-position">{t('nav.last')}</p>
+      </div>
       <h2 ref={headingRef} tabIndex={-1}>{t(`contact.title${suffix}`)}</h2>
 
       {FIELDS.map(({ name, required, ...input }) => (
@@ -101,10 +107,6 @@ const ContactStep = ({ headingRef, quote, onSent }) => {
       <p className="privacy">{t('contact.privacy')}</p>
 
       <div className="step-actions">
-        <button type="button" className="button-quiet" onClick={quote.back}>
-          <ArrowLeft size={18} aria-hidden="true" />
-          {t('nav.back')}
-        </button>
         <button type="submit" className="button-primary" aria-disabled={status === 'sending'}>
           {t(status === 'sending' ? 'contact.sending' : `contact.submit${suffix}`)}
         </button>

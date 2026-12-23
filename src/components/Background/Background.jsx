@@ -1,14 +1,8 @@
 import { useTranslation } from 'react-i18next';
 import './background.css';
 
-const SKILLS = [
-  ['frontend', ['JavaScript ES6+', 'React.js', 'Redux', 'HTML5', 'CSS3']],
-  ['backend', ['Node.js', 'API REST', 'Webhooks', 'Express', 'PHP', 'Laravel']],
-  ['databases', ['SQL Server', 'SAP HANA', 'PostgreSQL', 'MongoDB']],
-  ['sap', ['SAP Analytics Cloud', 'SAP BAS', 'Daxium']],
-  ['tools', ['Git', 'GitHub']],
-  ['learning', ['Vue.js', 'CAPM']],
-];
+const JOBS = ['qualiconsult', 'sales', 'oclock'];
+const SKILLS = ['project', 'build', 'connect', 'ai'];
 
 const Background = ({ onHire }) => {
   const { t } = useTranslation('experience');
@@ -19,26 +13,21 @@ const Background = ({ onHire }) => {
 
       <div className="background-grid">
         <div className="jobs">
-          <article>
-            <h3>{t('qualiconsult.title')}</h3>
-            <p className="job-place">{t('qualiconsult.company')}</p>
-            <p className="job-period">{t('qualiconsult.period')}</p>
-            <p>{t('qualiconsult.axis_management_desc')}</p>
-            <p>{t('qualiconsult.axis_dev_desc')}</p>
-          </article>
-          <article>
-            <h3>{t('oclock.title')}</h3>
-            <p className="job-place">{t('oclock.company')}</p>
-            <p className="job-period">{t('oclock.period')}</p>
-            <p>{t('oclock.description')}</p>
-          </article>
+          {JOBS.map((job) => (
+            <article key={job}>
+              <h3>{t(`${job}.title`)}</h3>
+              <p className="job-place">{t(`${job}.company`)}</p>
+              <p className="job-period">{t(`${job}.period`)}</p>
+              <p>{t(`${job}.description`)}</p>
+            </article>
+          ))}
         </div>
 
         <dl className="skills">
-          {SKILLS.map(([key, items]) => (
+          {SKILLS.map((key) => (
             <div key={key}>
               <dt>{t(`skills:categories.${key}`)}</dt>
-              <dd>{items.map((item) => (item === 'CAPM' ? t('skills:capm') : item)).join(', ')}</dd>
+              <dd>{t(`skills:items.${key}`)}</dd>
             </div>
           ))}
         </dl>
