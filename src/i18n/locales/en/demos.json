@@ -4,7 +4,7 @@
   "similar": "Request a similar project",
   "open": "Open the application",
   "items": {
-    "assistant": "The tool I coded for my own daily work. It helps me set up no-code forms, write my SQL queries faster and find data in a backup, photos included.",
+    "assistant": "The tool I coded for my own daily work. It reads a backup, writes the tags for a low-code form, creates a specification and produces statistics.",
     "sevee": "One job ad, one CV rewritten for it. Several AI models take turns and a check reviews their work: gaps are flagged, never made up.",
     "locstore": "A rental shop. It knows the stock day by day, so it never rents out what is already gone.",
     "sahla": "Algerian Arabic, written with the digits of your keyboard. The application holds over 2,300 words, with instant search."
@@ -33,33 +33,71 @@
   "assistant": {
     "note": "Simplified demo, with fictional data.",
     "choose": "Choose a task",
-    "form": {
-      "tab": "No-code form",
-      "request": "“Ask for a photo when an item needs fixing.”",
-      "rule": "IF check = \"To fix\"\nTHEN show Photo, required",
-      "state": "The item needs fixing",
-      "shown": "The Photo field appears and is required.",
-      "hidden": "The Photo field stays hidden."
-    },
-    "sql": {
-      "tab": "SQL query",
-      "request": "“Which files have been waiting too long?”",
-      "choose": "Choose a delay",
-      "days_one": "{{count}} day",
-      "days_other": "{{count}} days",
-      "found_one": "{{count}} file found",
-      "found_other": "{{count}} files found"
-    },
-    "backup": {
+    "back": "See the original file",
+    "dump": {
       "tab": "Backup",
-      "request": "“Recover the records left on a phone.”",
-      "read": "Read the backup",
-      "again": "Start again",
-      "waiting": "The file has not been read yet.",
-      "found_one": "{{count}} record recovered",
-      "found_other": "{{count}} records recovered",
+      "request": "An unreadable backup becomes a complete record again.",
+      "action": "Rebuild the record",
+      "sheet": "Inspection record",
+      "photos_zero": "No photo",
       "photos_one": "{{count}} photo",
       "photos_other": "{{count}} photos"
+    },
+    "tags": {
+      "tab": "Tags",
+      "request": "The right tag, in the syntax the low-code tool expects.",
+      "choose": "Choose what the tag should show",
+      "preview": "In the final document",
+      "text": {
+        "name": "A text",
+        "result": "Martin Bakery"
+      },
+      "date": {
+        "name": "A date",
+        "result": "14/09/2026"
+      },
+      "condition": {
+        "name": "A conditional row",
+        "result": "The row only appears if the check is compliant."
+      }
+    },
+    "spec": {
+      "tab": "Specification",
+      "request": "A form's JSON file becomes an Excel sheet ready to review.",
+      "action": "Create the table",
+      "columns": {
+        "field": "Field",
+        "type": "Type",
+        "required": "Required"
+      },
+      "fields": {
+        "client": "Client",
+        "visit": "Visit date",
+        "result": "Result",
+        "picture": "Photo"
+      },
+      "types": {
+        "string": "Text",
+        "date": "Date",
+        "list": "List",
+        "photo": "Photo"
+      },
+      "yes": "Yes",
+      "no": "No"
+    },
+    "stats": {
+      "tab": "Statistics",
+      "request": "A messy Excel file becomes an accurate chart.",
+      "action": "Clean the data",
+      "raw_one": "{{count}} row imported",
+      "raw_other": "{{count}} rows imported",
+      "clean_one": "{{count}} duplicate removed, answers unified",
+      "clean_other": "{{count}} duplicates removed, answers unified",
+      "values": {
+        "ok": "Compliant",
+        "ko": "To fix",
+        "n/a": "Not applicable"
+      }
     }
   },
   "sevee": {

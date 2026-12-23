@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { DELAYS, buildQuery, getAvailable, getTotal, getWaiting, pickDay, readReport, tailorCv } from './logic.js';
+import {
+  DUMP, EXPORT, FORM_JSON, buildSpec, cleanRows, countValues, getAvailable, getTotal, pickDay, readReport, rebuildSheet, tailorCv,
+} from './logic.js';
 
 test('le rapport reste bloqué tant qu’un point manque', () => {
   assert.deepEqual(readReport({ lighting: 'ok', doors: 'ko' }), {
@@ -27,7 +29,21 @@ test('le CV met en premier ce que l’annonce demande, sans rien ajouter', () =>
   assert.deepEqual(tailorCv('shop'), ['trained', 'till', 'welcome', 'english']);
 });
 
-test('la requête affichée et le résultat suivent le même délai', () => {
-  assert.deepEqual(DELAYS.map((d) => getWaiting(d).length), [4, 3, 1]);
-  assert.ok(buildQuery(15).includes('jours_attente > 15'));
+test('la sauvegarde redonne une fiche complète : libellés, réponses, photos', () => {
+  assert.deepEqual(rebuildSheet(DUMP), [
+    { label: 'lighting', value: 'ok', photos: 0 },
+    { label: 'doors', value: 'ko', photos: 2 },
+    { label: 'extinguishers', value: 'ok', photos: 1 },
+  ]);
+});
+
+test('le cahier des charges reprend chaque champ du JSON', () => {
+  const spec = buildSpec(FORM_JSON);
+  assert.equal(spec.length, 4);
+  assert.deepEqual(spec[3], { name: 'picture', type: 'photo', required: false });
+});
+
+test('le nettoyage retire les doublons et unifie les réponses', () => {
+  assert.equal(countValues(EXPORT).length, 7);
+  assert.deepEqual(countValues(cleanRows(EXPORT)), [['ok', 7], ['ko', 3], ['n/a', 2]]);
 });

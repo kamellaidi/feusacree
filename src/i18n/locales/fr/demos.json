@@ -4,7 +4,7 @@
   "similar": "Demander un projet similaire",
   "open": "Ouvrir l’application",
   "items": {
-    "assistant": "L’outil que j’ai codé pour mon propre quotidien. Il m’aide à paramétrer des formulaires no-code, à écrire mes requêtes SQL plus vite et à retrouver des données dans une sauvegarde, photos comprises.",
+    "assistant": "L’outil que j’ai codé pour mon propre quotidien. Il relit une sauvegarde, écrit les balises d’un formulaire low-code, crée un cahier des charges et sort des statistiques.",
     "sevee": "Une annonce, un CV réécrit pour elle. Plusieurs modèles d’IA se relaient, et un contrôle vérifie leur travail : ce qui manque est signalé, jamais inventé.",
     "locstore": "Une boutique de location. Elle connaît le stock jour par jour, donc elle ne loue jamais ce qui n’est plus là.",
     "sahla": "L’arabe algérien, écrit avec les chiffres du clavier. L’application compte plus de 2 300 mots, avec recherche instantanée."
@@ -33,33 +33,71 @@
   "assistant": {
     "note": "Démo simplifiée, avec des données fictives.",
     "choose": "Choisir une tâche",
-    "form": {
-      "tab": "Formulaire no-code",
-      "request": "« Demander une photo quand un point est à corriger. »",
-      "rule": "SI contrôle = \"À corriger\"\nALORS afficher Photo, obligatoire",
-      "state": "Le point est à corriger",
-      "shown": "Le champ Photo s’affiche, il est obligatoire.",
-      "hidden": "Le champ Photo reste masqué."
-    },
-    "sql": {
-      "tab": "Requête SQL",
-      "request": "« Quels dossiers attendent depuis trop longtemps ? »",
-      "choose": "Choisir un délai",
-      "days_one": "{{count}} jour",
-      "days_other": "{{count}} jours",
-      "found_one": "{{count}} dossier trouvé",
-      "found_other": "{{count}} dossiers trouvés"
-    },
-    "backup": {
+    "back": "Revoir le fichier de départ",
+    "dump": {
       "tab": "Sauvegarde",
-      "request": "« Récupérer les fiches restées sur un téléphone. »",
-      "read": "Lire la sauvegarde",
-      "again": "Recommencer",
-      "waiting": "Le fichier n’est pas encore lu.",
-      "found_one": "{{count}} fiche récupérée",
-      "found_other": "{{count}} fiches récupérées",
+      "request": "Une sauvegarde illisible redevient une fiche complète.",
+      "action": "Reconstituer la fiche",
+      "sheet": "Fiche de contrôle",
+      "photos_zero": "Sans photo",
       "photos_one": "{{count}} photo",
       "photos_other": "{{count}} photos"
+    },
+    "tags": {
+      "tab": "Balises",
+      "request": "La bonne balise, dans la syntaxe attendue par l’outil low-code.",
+      "choose": "Choisir ce que la balise doit afficher",
+      "preview": "Dans le document final",
+      "text": {
+        "name": "Un texte",
+        "result": "Boulangerie Martin"
+      },
+      "date": {
+        "name": "Une date",
+        "result": "14/09/2026"
+      },
+      "condition": {
+        "name": "Une ligne sous condition",
+        "result": "La ligne n’apparaît que si le contrôle est conforme."
+      }
+    },
+    "spec": {
+      "tab": "Cahier des charges",
+      "request": "Le fichier JSON d’un formulaire devient un Excel prêt à relire.",
+      "action": "Créer le tableau",
+      "columns": {
+        "field": "Champ",
+        "type": "Type",
+        "required": "Obligatoire"
+      },
+      "fields": {
+        "client": "Client",
+        "visit": "Date de visite",
+        "result": "Résultat",
+        "picture": "Photo"
+      },
+      "types": {
+        "string": "Texte",
+        "date": "Date",
+        "list": "Liste",
+        "photo": "Photo"
+      },
+      "yes": "Oui",
+      "no": "Non"
+    },
+    "stats": {
+      "tab": "Statistiques",
+      "request": "Un Excel mal rempli devient un graphique juste.",
+      "action": "Nettoyer les données",
+      "raw_one": "{{count}} ligne importée",
+      "raw_other": "{{count}} lignes importées",
+      "clean_one": "{{count}} doublon retiré, réponses unifiées",
+      "clean_other": "{{count}} doublons retirés, réponses unifiées",
+      "values": {
+        "ok": "Conforme",
+        "ko": "À corriger",
+        "n/a": "Non concerné"
+      }
     }
   },
   "sevee": {

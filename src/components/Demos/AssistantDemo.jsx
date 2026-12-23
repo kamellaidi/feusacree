@@ -1,84 +1,135 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { BACKUP, DELAYS, TASKS, buildQuery, getWaiting } from '../../demos/logic';
+import { DUMP, EXPORT, FORM_JSON, TAGS, TASKS, buildSpec, cleanRows, countValues, rebuildSheet } from '../../demos/logic';
 
-const FormTask = ({ t }) => {
-  const [toFix, setToFix] = useState(true);
+// Avant / après : un bouton lance le traitement, puis permet de revenir au fichier brut.
+const Step = ({ t, task, done, onToggle }) => (
+  <button type="button" className={`tool-action ${done ? 'is-back' : ''}`} onClick={onToggle}>
+    {t(done ? 'assistant.back' : `assistant.${task}.action`)}
+  </button>
+);
 
-  return (
-    <>
-      <pre><code>{t('assistant.form.rule')}</code></pre>
-      <label className="tool-check">
-        <input type="checkbox" checked={toFix} onChange={() => setToFix(!toFix)} />
-        {t('assistant.form.state')}
-      </label>
-      <p className="tool-result" role="status">{t(toFix ? 'assistant.form.shown' : 'assistant.form.hidden')}</p>
-    </>
-  );
-};
-
-const SqlTask = ({ t }) => {
-  const [days, setDays] = useState(DELAYS[0]);
+const DumpTask = ({ t }) => {
+  const [done, setDone] = useState(false);
 
   return (
     <>
-      <div className="tool-choice" role="group" aria-label={t('assistant.sql.choose')}>
-        {DELAYS.map((d) => (
-          <button key={d} type="button" aria-pressed={d === days} onClick={() => setDays(d)}>{t('assistant.sql.days', { count: d })}</button>
-        ))}
-      </div>
-      <pre><code>{buildQuery(days)}</code></pre>
-      <div className="tool-result" role="status">
-        <p>{t('assistant.sql.found', { count: getWaiting(days).length })}</p>
-        <ul>
-          {getWaiting(days).map((file) => (
-            <li key={file.id}><span>{file.id}</span><span>{t('assistant.sql.days', { count: file.days })}</span></li>
-          ))}
-        </ul>
-      </div>
-    </>
-  );
-};
-
-const BackupTask = ({ t }) => {
-  const [read, setRead] = useState(false);
-
-  return (
-    <>
-      <pre><code>{BACKUP.file}</code></pre>
-      <button type="button" className="tool-action" onClick={() => setRead(!read)}>
-        {t(read ? 'assistant.backup.again' : 'assistant.backup.read')}
-      </button>
-      <div className="tool-result" role="status">
-        <p>{t(read ? 'assistant.backup.found' : 'assistant.backup.waiting', { count: BACKUP.records.length })}</p>
-        {read && (
-          <ul>
-            {BACKUP.records.map((record) => (
-              <li key={record.id}><span>{record.id}</span><span>{t('assistant.backup.photos', { count: record.photos })}</span></li>
-            ))}
-          </ul>
+      <Step t={t} task="dump" done={done} onToggle={() => setDone(!done)} />
+      <div className="tool-output" role="status">
+        {done ? (
+          <>
+            <p className="tool-title">{t('assistant.dump.sheet')}</p>
+            <ul>
+              {rebuildSheet(DUMP).map(({ label, value, photos }) => (
+                <li key={label}>
+                  <span>{t(`sheet.points.${label}`)}</span>
+                  <span className={`tool-badge is-${value}`}>{t(`sheet.${value}`)}</span>
+                  <span className="tool-photos">{t('assistant.dump.photos', { count: photos })}</span>
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : (
+          <pre><code>{DUMP}</code></pre>
         )}
       </div>
     </>
   );
 };
 
-const VIEWS = { form: FormTask, sql: SqlTask, backup: BackupTask };
+const TagsTask = ({ t }) => {
+  const [kind, setKind] = useState('text');
+
+  return (
+    <>
+      <div className="tool-choice" role="group" aria-label={t('assistant.tags.choose')}>
+        {Object.keys(TAGS).map((k) => (
+          <button key={k} type="button" aria-pressed={k === kind} onClick={() => setKind(k)}>{t(`assistant.tags.${k}.name`)}</button>
+        ))}
+      </div>
+      <div className="tool-output" role="status">
+        <pre><code>{TAGS[kind]}</code></pre>
+        <p className="tool-title">{t('assistant.tags.preview')}</p>
+        <p>{t(`assistant.tags.${kind}.result`)}</p>
+      </div>
+    </>
+  );
+};
+
+const SpecTask = ({ t }) => {
+  const [done, setDone] = useState(false);
+
+  return (
+    <>
+      <Step t={t} task="spec" done={done} onToggle={() => setDone(!done)} />
+      <div className="tool-output" role="status">
+        {done ? (
+          <table>
+            <thead>
+              <tr>{['field', 'type', 'required'].map((c) => <th key={c} scope="col">{t(`assistant.spec.columns.${c}`)}</th>)}</tr>
+            </thead>
+            <tbody>
+              {buildSpec(FORM_JSON).map(({ name, type, required }) => (
+                <tr key={name}>
+                  <td>{t(`assistant.spec.fields.${name}`)}</td>
+                  <td>{t(`assistant.spec.types.${type}`)}</td>
+                  <td>{t(required ? 'assistant.spec.yes' : 'assistant.spec.no')}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        ) : (
+          <pre><code>{FORM_JSON}</code></pre>
+        )}
+      </div>
+    </>
+  );
+};
+
+const StatsTask = ({ t }) => {
+  const [done, setDone] = useState(false);
+  const rows = done ? cleanRows(EXPORT) : EXPORT;
+  const counts = countValues(rows);
+  const max = Math.max(...counts.map(([, count]) => count));
+
+  return (
+    <>
+      <Step t={t} task="stats" done={done} onToggle={() => setDone(!done)} />
+      <div className="tool-output" role="status">
+        <p className="tool-title">
+          {done ? t('assistant.stats.clean', { count: EXPORT.length - rows.length }) : t('assistant.stats.raw', { count: rows.length })}
+        </p>
+        <dl className="bars">
+          {counts.map(([value, count]) => (
+            <div key={value}>
+              <dt>{done ? t(`assistant.stats.values.${value}`) : `« ${value} »`}</dt>
+              <dd><span className="bar" style={{ width: `${(count / max) * 100}%` }} />{count}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </>
+  );
+};
+
+const VIEWS = { dump: DumpTask, tags: TagsTask, spec: SpecTask, stats: StatsTask };
 
 const AssistantDemo = () => {
   const { t } = useTranslation('demos');
-  const [task, setTask] = useState('sql');
+  const [task, setTask] = useState(TASKS[0]);
   const View = VIEWS[task];
 
   return (
     <div className="demo demo-assistant">
-      <div className="tool-choice" role="group" aria-label={t('assistant.choose')}>
+      <div className="tool-tabs" role="group" aria-label={t('assistant.choose')}>
         {TASKS.map((id) => (
           <button key={id} type="button" aria-pressed={id === task} onClick={() => setTask(id)}>{t(`assistant.${id}.tab`)}</button>
         ))}
       </div>
-      <p className="tool-request">{t(`assistant.${task}.request`)}</p>
-      <View t={t} />
+      <div className="tool-body">
+        <p className="tool-request">{t(`assistant.${task}.request`)}</p>
+        <View t={t} />
+      </div>
     </div>
   );
 };
