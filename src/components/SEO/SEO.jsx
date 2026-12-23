@@ -2,7 +2,7 @@ import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
 
 // À modifier ici et dans index.html, robots.txt et sitemap.xml si le domaine change.
-const SITE_URL = 'https://feusacree.vercel.app/';
+const SITE_URL = 'https://kamellaidi.vercel.app/';
 
 // Les balises françaises sont aussi écrites en dur dans index.html, pour les robots
 // (LinkedIn, Slack…) qui n'exécutent pas JavaScript.
