@@ -69,7 +69,7 @@ Version jugée : celle en ligne avant cette refonte.
 **À corriger, par ordre d'importance**
 1. Le bouton Précédent du navigateur quittait le site en plein devis. Chaque question est maintenant une étape de l'historique.
 2. L'expérience professionnelle était un paragraphe de sigles. Elle devient six problèmes de client, chacun avec ce qui a été fait.
-3. Les projets se regardaient. Ils s'essaient : quatre démos utilisables.
+3. Les projets se regardaient. Ils s'essaient : cinq démos utilisables.
 4. Sur ordinateur, la moitié droite était vide. La première démo l'occupe.
 5. L'IA n'existait nulle part dans l'offre. Elle a son besoin et ses questions, dont celle des données confiées.
 

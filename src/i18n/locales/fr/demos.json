@@ -5,6 +5,7 @@
   "open": "Ouvrir l’application",
   "items": {
     "assistant": "L’outil que j’ai codé pour mon propre quotidien. Il relit une sauvegarde, écrit les balises d’un formulaire low-code, crée un cahier des charges et sort des statistiques.",
+    "taxee": "L’application d’un artisan taxi, sur son téléphone. Elle vérifie ses recettes en fin de service, garde ses justificatifs et estime la TVA et l’impôt à mettre de côté.",
     "sevee": "Une annonce, un CV réécrit pour elle. Plusieurs modèles d’IA se relaient, et un contrôle vérifie leur travail : ce qui manque est signalé, jamais inventé.",
     "locstore": "Une boutique de location. Elle connaît le stock jour par jour, donc elle ne loue jamais ce qui n’est plus là.",
     "sahla": "L’arabe algérien, écrit avec les chiffres du clavier. L’application compte plus de 2 300 mots, avec recherche instantanée."
@@ -99,6 +100,21 @@
         "n/a": "Non concerné"
       }
     }
+  },
+  "taxee": {
+    "note": "Démo simplifiée, avec des montants fictifs. L’application est privée. À vous de jouer : corrigez les espèces jusqu’à ce que le compte soit bon.",
+    "heading": "Fin de service",
+    "fields": {
+      "meter": "Taximètre",
+      "card": "Carte",
+      "cash": "Espèces"
+    },
+    "short": "Il manque {{amount}}",
+    "over": "Il y a {{amount}} en trop",
+    "balanced": "Le compte est bon",
+    "invalid": "Montant à corriger",
+    "collected": "Encaissé",
+    "vat": "Dont TVA à 10 %"
   },
   "sevee": {
     "note": "Exemple préparé à l’avance, sans appel à l’IA. L’application, elle, est en ligne.",
