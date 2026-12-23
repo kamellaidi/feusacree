@@ -1,14 +1,8 @@
 const CodeBlock = ({ snippet, language }) => (
-  <div className="code-block-wrapper">
-    {language && (
-      <div className="code-block-header">
-        <span className="code-block-lang">{language}</span>
-      </div>
-    )}
-    <pre className="code-block">
-      <code>{snippet}</code>
-    </pre>
-  </div>
+  // tabIndex : une zone défilante doit pouvoir être parcourue au clavier
+  <pre className="code-block" tabIndex={0} role="region" aria-label={`Code ${language ?? ''}`.trim()}>
+    <code>{snippet}</code>
+  </pre>
 );
 
 export default CodeBlock;

@@ -7,19 +7,21 @@ const ViewToggle = ({ isShowingCode, onToggle }) => {
   return (
     <div className="view-toggle">
       <button
-        className={`toggle-button ${!isShowingCode ? 'active' : ''}`}
+        type="button"
+        className="toggle-button"
         onClick={() => onToggle(false)}
         aria-pressed={!isShowingCode}
       >
-        <Layout size={20} />
+        <Layout size={18} aria-hidden="true" />
         {t('modal.view_interface')}
       </button>
       <button
-        className={`toggle-button ${isShowingCode ? 'active' : ''}`}
+        type="button"
+        className="toggle-button"
         onClick={() => onToggle(true)}
         aria-pressed={isShowingCode}
       >
-        <Code size={20} />
+        <Code size={18} aria-hidden="true" />
         {t('modal.view_code')}
       </button>
     </div>

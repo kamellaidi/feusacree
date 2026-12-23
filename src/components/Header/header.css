@@ -1,0 +1,63 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2) var(--space-5);
+  min-height: var(--header-height);
+  padding: var(--space-2) max(var(--gutter), calc((100% - var(--container)) / 2));
+  background: var(--night);
+}
+
+.header a:not(.button-primary) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ash);
+  text-decoration: none;
+}
+
+.header a:not(.button-primary):hover { color: var(--flame); }
+
+.header a.header-name:not(.button-primary) {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  color: var(--glow);
+  margin-right: auto;
+  white-space: nowrap;
+}
+
+.header nav { display: flex; gap: var(--space-5); }
+
+.header-lang {
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  background: none;
+  color: var(--ash);
+  cursor: pointer;
+}
+
+.header-lang:hover { color: var(--flame); }
+
+.header .skip-link:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.header-cta { white-space: nowrap; }
+
+@media (min-width: 641px) {
+  .header .short { display: none; }
+}
+
+/* Sur téléphone, les deux ancres passent dans le pied de page */
+@media (max-width: 640px) {
+  .header { gap: var(--space-2); }
+  .header nav, .header .long { display: none; }
+}

@@ -1,0 +1,256 @@
+{
+  "title": "One click, one quote request.",
+  "intro": "Kamel Laidi, project manager and full stack developer. I scope your project, then I build it.",
+  "see_projects": "See completed projects",
+  "write": {
+    "label": "Or describe it in one sentence",
+    "placeholder": "E.g. automate our Excel reports",
+    "submit": "Analyse"
+  },
+  "nav": {
+    "step": "Question {{current}} of {{total}}",
+    "last": "Last step",
+    "back": "Back",
+    "next": "Continue",
+    "skip": "Skip",
+    "finish": "Go straight to sending",
+    "restart": "Start over",
+    "multi": "You can pick several"
+  },
+  "questions": {
+    "need": {
+      "label": "What do you need?",
+      "options": {
+        "site": "A website",
+        "app": "An application",
+        "tool": "An internal tool",
+        "data": "Dashboards",
+        "lead": "A project manager",
+        "unsure": "I'm not sure yet",
+        "hire": "I'm hiring"
+      }
+    },
+    "siteGoal": {
+      "label": "What is the site for?",
+      "options": {
+        "showcase": "Presenting my business",
+        "shop": "Selling online",
+        "booking": "Taking bookings",
+        "redesign": "Replacing an existing site"
+      }
+    },
+    "siteReady": {
+      "label": "What do you already have?",
+      "options": {
+        "logo": "A logo",
+        "texts": "The copy",
+        "photos": "Photos",
+        "domain": "A domain name",
+        "nothing": "Nothing yet"
+      }
+    },
+    "appPlatform": {
+      "label": "Where will people open it?",
+      "options": {
+        "web": "In a browser",
+        "mobile": "On their phone",
+        "both": "Both"
+      }
+    },
+    "appFeatures": {
+      "label": "What should it do?",
+      "options": {
+        "accounts": "Manage accounts",
+        "payment": "Take payments",
+        "calendar": "Manage a schedule",
+        "admin": "Provide an admin area",
+        "api": "Connect to other tools",
+        "offline": "Work offline"
+      }
+    },
+    "toolPain": {
+      "label": "What is costing you time?",
+      "options": {
+        "reports": "Writing reports",
+        "reentry": "Retyping the same data",
+        "forms": "Collecting data in the field",
+        "planning": "Scheduling jobs",
+        "files": "Finding the right files"
+      }
+    },
+    "toolStack": {
+      "label": "What do you work with today?",
+      "options": {
+        "excel": "Excel",
+        "sap": "SAP",
+        "sql": "A SQL database",
+        "daxium": "Daxium",
+        "other": "Other software",
+        "nothing": "Paper"
+      }
+    },
+    "dataGoal": {
+      "label": "What do you want to get?",
+      "options": {
+        "dashboard": "Track my indicators",
+        "connect": "Connect several sources",
+        "clean": "Make my data reliable",
+        "autoReport": "Receive automatic reports"
+      }
+    },
+    "dataSource": {
+      "label": "Where is your data?",
+      "options": {
+        "excel": "In Excel",
+        "sap": "In SAP",
+        "sql": "In a SQL database",
+        "api": "In online software",
+        "nothing": "I don't know"
+      }
+    },
+    "leadPhase": {
+      "label": "Where does the project stand?",
+      "options": {
+        "framing": "Needs scoping",
+        "running": "Already running",
+        "stuck": "Stuck or late"
+      }
+    },
+    "leadTeam": {
+      "label": "Who needs coordinating?",
+      "options": {
+        "it": "The IT department",
+        "field": "Field teams",
+        "vendors": "Contractors",
+        "management": "Management"
+      }
+    },
+    "unsurePain": {
+      "label": "What brings you here?",
+      "options": {
+        "time": "We lose time on repetitive tasks",
+        "visibility": "We are hard to find online",
+        "silos": "Our tools don't talk to each other",
+        "idea": "I have an idea to test"
+      }
+    },
+    "hireRole": {
+      "label": "Who are you looking for?",
+      "options": {
+        "dev": "Full stack developer",
+        "lead": "Project manager",
+        "hybrid": "Both in one"
+      }
+    },
+    "hireContract": {
+      "label": "What type of contract?",
+      "options": {
+        "permanent": "Permanent",
+        "fixed": "Fixed term",
+        "freelance": "Freelance",
+        "other": "Other"
+      }
+    },
+    "deadline": {
+      "label": "When do you need it?",
+      "options": {
+        "asap": "As soon as possible",
+        "quarter": "Within 3 months",
+        "later": "Later",
+        "flexible": "No set date"
+      }
+    },
+    "budget": {
+      "label": "What budget do you have in mind?",
+      "options": {
+        "under1": "Under €1,000",
+        "from1to3": "€1,000 to €3,000",
+        "from3to10": "€3,000 to €10,000",
+        "over10": "Over €10,000",
+        "unknown": "Let's work it out"
+      }
+    }
+  },
+  "analysis": {
+    "title": "First reading",
+    "reading": "You wrote: “{{text}}”",
+    "edit": "Edit: {{label}}",
+    "size": {
+      "small": "Light project",
+      "medium": "Medium-sized project",
+      "large": "Substantial project"
+    },
+    "size_note": "Automatic estimate based on your answers. The priced quote comes from me.",
+    "projects": "I have already built",
+    "tech": "Likely technologies",
+    "points_title": "To clarify together",
+    "warnings": {
+      "tightDeadline": "The scope is broad for an immediate start: a smaller first version would be quicker.",
+      "tightBudget": "The scope probably exceeds this budget: we would pick the essentials first."
+    },
+    "points": {
+      "shop": "Number of products and payment methods",
+      "booking": "Your time slots and cancellation rules",
+      "redesign": "The current site's address and what to keep",
+      "nothingReady": "Who prepares the copy and photos",
+      "mobile": "iPhone, Android or both",
+      "both": "What must be on mobile first",
+      "accounts": "Types of users and their permissions",
+      "payment": "One-off payment or subscription",
+      "offline": "Which data must stay available offline",
+      "reports": "A sample report",
+      "reentry": "The path of a record, from entry to archive",
+      "forms": "How many people work in the field",
+      "planning": "How you assign your teams",
+      "files": "Where the files are stored",
+      "sap": "Possible access to your SAP environment",
+      "daxium": "Daxium forms already in place",
+      "connect": "The list of sources to connect",
+      "dashboard": "The three figures you check first",
+      "clean": "The most frequent errors",
+      "stuck": "The main blocker",
+      "framing": "Known goals and constraints",
+      "vendors": "Contractors already hired",
+      "silos": "Which tools should talk to each other",
+      "idea": "Who the idea is for",
+      "time": "The task that comes back most often",
+      "visibility": "What your customers need to find",
+      "dev": "Your technical stack",
+      "hybrid": "The balance between managing and coding"
+    }
+  },
+  "contact": {
+    "title": "Where should I send the quote?",
+    "title_hire": "How can I reach you?",
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone (optional)",
+    "message": "Anything to add? (optional)",
+    "privacy": "Your details are only used to answer this request.",
+    "submit": "Request my quote",
+    "submit_hire": "Send my proposal",
+    "sending": "Sending…",
+    "errors": {
+      "name": "Enter your name.",
+      "email": "Enter a full email address, for example name@domain.com."
+    },
+    "failed": "The request did not go through. Your answers are kept: try again, or copy the request and send it to me on LinkedIn."
+  },
+  "copy": {
+    "action": "Copy my request",
+    "done": "Request copied",
+    "failed": "Could not copy: select the text below."
+  },
+  "sent": {
+    "title": "Request sent.",
+    "title_hire": "Proposal sent.",
+    "body": "Thank you {{name}}. I will read your answers and write to you at {{email}}.",
+    "again": "Make another request"
+  },
+  "summary": {
+    "subject": "Quote request: {{need}}",
+    "subject_hire": "Job proposal",
+    "reference": "Reference project",
+    "sentence": "Description"
+  }
+}

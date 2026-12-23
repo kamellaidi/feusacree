@@ -1,9 +1,9 @@
 // Import des screenshots d'interface
-import locstore_front_cart from '../../assets/screenshots_projects/locstore/locstorefront_cart.png';
-import locstore_front_home from '../../assets/screenshots_projects/locstore/locstorefront_home.png';
-import locstore_front_item from '../../assets/screenshots_projects/locstore/locstorefront_item.png';
-import locstore_front_login from '../../assets/screenshots_projects/locstore/locstorefront_login.png';
-import locstore_front_dashboard from '../../assets/screenshots_projects/locstore/locstorefront_dashboard.png';
+import locstore_front_cart from '../../assets/screenshots_projects/locstore/locstorefront_cart.webp';
+import locstore_front_home from '../../assets/screenshots_projects/locstore/locstorefront_home.webp';
+import locstore_front_item from '../../assets/screenshots_projects/locstore/locstorefront_item.webp';
+import locstore_front_login from '../../assets/screenshots_projects/locstore/locstorefront_login.webp';
+import locstore_front_dashboard from '../../assets/screenshots_projects/locstore/locstorefront_dashboard.webp';
 
 
 export const locstoreProject = {

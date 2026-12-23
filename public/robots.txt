@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kamellaidi.github.io/sitemap.xml
+Sitemap: https://feusacree.vercel.app/sitemap.xml

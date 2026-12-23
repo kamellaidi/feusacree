@@ -1,31 +1,42 @@
+import { useEffect, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import { X } from 'lucide-react';
+import ProjectModalContent from './ProjectModalContent/ProjectModalContent';
 import './modal.css';
 
-const Modal = ({ isOpen, onClose, title, children }) => {
-  if (!isOpen) return null;
+// <dialog> natif : Échap, focus retenu et focus rendu au bouton d'origine.
+const Modal = ({ project, onClose }) => {
+  const { t } = useTranslation();
+  const ref = useRef(null);
+
+  useEffect(() => {
+    if (!ref.current.open) ref.current.showModal();
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, []);
+
+  // On ferme le <dialog> avant de démonter : c'est lui qui rend le focus.
+  const close = () => ref.current.close();
+
+  // Un clic sur le voile (hors du panneau) atteint le <dialog> lui-même.
+  const closeOnBackdrop = (event) => {
+    if (event.target === ref.current) close();
+  };
 
   return (
-    <div
-      className="modal-overlay"
-      onClick={onClose}
-      role="dialog"
-      aria-modal="true"
-      aria-label={title}
-    >
-      <div className="modal-content" onClick={e => e.stopPropagation()}>
+    <dialog ref={ref} className="modal" aria-labelledby="modal-title" onClose={onClose} onClick={closeOnBackdrop}>
+      <div className="modal-panel">
         <div className="modal-header">
-          <h3>{title}</h3>
-          <button
-            className="close-button"
-            onClick={onClose}
-            aria-label="Fermer la modal"
-          >
-            <X size={24} />
+          <h2 id="modal-title">{project.title}</h2>
+          <button type="button" className="icon-button" onClick={close} aria-label={t('modal.close')}>
+            <X size={24} aria-hidden="true" />
           </button>
         </div>
-        {children}
+        <ProjectModalContent project={project} />
       </div>
-    </div>
+    </dialog>
   );
 };
 

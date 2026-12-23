@@ -1,45 +1,25 @@
-import { lazy, Suspense } from 'react';
 import { HelmetProvider } from 'react-helmet-async';
-
-import VideoBG from './components/VideoBG';
-import Navbar from './components/Navbar/Navbar';
-import Presentation from './components/Presentation/Presentation';
-import SEO from './components/SEO/SEO';
-import './App.css';
-
-// Lazy-load les sections non critiques (sous le fold)
-const Projects    = lazy(() => import('./components/Projects/Projects'));
-const Experiences = lazy(() => import('./components/Experiences/Experiences'));
-const Skills      = lazy(() => import('./components/Skills/Skills'));
-const Contact     = lazy(() => import('./components/Contact/Contact'));
-
-const SectionFallback = () => (
-  <div style={{ minHeight: '100vh' }} aria-hidden="true" />
-);
+import Seo from './components/SEO/SEO';
+import Header from './components/Header/Header';
+import Quote from './components/Quote/Quote';
+import Projects from './components/Projects/Projects';
+import Background from './components/Background/Background';
+import Footer from './components/Footer/Footer';
+import { useQuote } from './hooks/useQuote';
 
 const App = () => {
+  const quote = useQuote();
+
   return (
     <HelmetProvider>
-      <SEO />
-      <div className="app-container">
-        <VideoBG />
-        <Navbar />
-        <main>
-          <Presentation />
-          <Suspense fallback={<SectionFallback />}>
-            <Projects />
-          </Suspense>
-          <Suspense fallback={<SectionFallback />}>
-            <Experiences />
-          </Suspense>
-          <Suspense fallback={<SectionFallback />}>
-            <Skills />
-          </Suspense>
-          <Suspense fallback={<SectionFallback />}>
-            <Contact />
-          </Suspense>
-        </main>
-      </div>
+      <Seo />
+      <Header />
+      <main>
+        <Quote quote={quote} />
+        <Projects onRequest={(project) => quote.start(project.need, { reference: project.id })} />
+        <Background onHire={() => quote.start({ need: 'hire' })} />
+      </main>
+      <Footer />
     </HelmetProvider>
   );
 };

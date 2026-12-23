@@ -1,14 +1,31 @@
 {
   "nav": {
-    "presentation": "About",
     "projects": "Projects",
-    "skills": "Skills",
-    "contact": "Contact",
-    "switch_lang": "FR"
+    "background": "Background",
+    "quote": "Request a quote",
+    "switch_lang": "FR",
+    "switch_label": "Passer en français",
+    "home": "Kamel Laidi, back to top",
+    "skip": "Skip to content",
+    "quote_short": "Quote"
   },
   "modal": {
     "view_interface": "Interface",
     "view_code": "Code",
-    "github_cta": "View on GitHub →"
+    "github_cta": "View on GitHub",
+    "close": "Close",
+    "prev": "Previous feature",
+    "next": "Next feature",
+    "zoom_in": "Zoom in",
+    "zoom_out": "Zoom out",
+    "position": "{{current}} of {{total}}"
+  },
+  "footer": {
+    "title": "Your project starts with one click.",
+    "place": "Saint-Maur-des-Fossés, near Paris"
+  },
+  "fire": {
+    "pause": "Pause the fire",
+    "play": "Play the fire"
   }
 }

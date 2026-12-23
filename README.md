@@ -15,6 +15,18 @@ Ce projet est mon prochain site personnel de portfolio, développé avec React e
 
 📚 **Projets et Expériences** : Explorez mes différents projets et expériences professionnelles présentés sur le Portfolio Feu Sacree. De développement web à l'ingénierie logicielle, vous trouverez une gamme variée de travaux mettant en valeur mes compétences et expertises.
 
+## Demande de devis
+
+La page d'accueil est un parcours de devis. Chaque réponse met à jour une première lecture (ampleur, projets proches, points à préciser), et le feu grandit avec la demande.
+
+- Questions, règles d'analyse et lecture de phrase libre : `src/quote/flow.js`
+- Textes français et anglais : `src/i18n/locales/*/quote.json`
+- Adresse de réception : variable `VITE_CONTACT_API_URL` (voir `.env.example`)
+- Lien direct vers un besoin : `/?besoin=site` (`app`, `tool`, `data`, `lead`, `unsure`, `hire`)
+- Tests : `npm test`
+
+L'audit qui a conduit à cette version est dans `docs/AUDIT.md`.
+
 ## Technologies Utilisées
 
 ⚡️ **Vite et React** : Vite est un outil de développement moderne qui s'appuie sur les modules natifs d'ES pour offrir une expérience de développement extrêmement rapide. En utilisant React avec Vite, j'ai pu bénéficier de la puissance de React pour créer des interfaces utilisateur dynamiques et réactives.
@@ -28,7 +40,7 @@ Pour exécuter le Portfolio Feu Sacree en local, suivez ces étapes :
 1. Clonez le dépôt : `git clone https://github.com/votre-nom-utilisateur/feu-sacree-portfolio.git`
 2. Installez les dépendances : `npm install`
 3. Lancez le serveur de développement : `npm run dev`
-4. Ouvrez votre navigateur et accédez à `http://localhost:3000` pour voir le portfolio.
+4. Ouvrez votre navigateur et accédez à `http://localhost:5173` pour voir le portfolio.
 
 ## Contributions et Retours
 

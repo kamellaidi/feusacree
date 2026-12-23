@@ -1,13 +1,89 @@
 @import './styles/variables.css';
 
-/* Accessibilité — focus visible sur tous les éléments interactifs */
-:focus-visible {
-  outline: 2px solid var(--firepink);
-  outline-offset: 3px;
-  border-radius: var(--radius-sm);
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + var(--space-4));
+  -webkit-text-size-adjust: 100%;
 }
 
-/* Masque le focus au clic souris, le conserve au clavier */
-:focus:not(:focus-visible) {
-  outline: none;
+body {
+  background: var(--night);
+  color: var(--glow);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+h2 { font-size: var(--text-2xl); }
+h3 { font-size: var(--text-xl); }
+
+dd { margin: 0; }
+button, input, textarea { font: inherit; }
+a { color: inherit; text-underline-offset: 0.2em; }
+::selection { background: var(--flame); color: var(--ink); }
+
+:focus-visible {
+  outline: 3px solid var(--flame);
+  outline-offset: 3px;
+  border-radius: var(--radius-small);
+}
+
+/* Titres qui reçoivent le focus par programme, sans être des contrôles */
+[tabindex='-1']:focus-visible { outline: none; }
+
+/* Boutons : plein = action principale, contour = secondaire, nu = discret */
+.button-primary, .button-secondary, .button-quiet {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 48px;
+  padding: var(--space-2) var(--space-5);
+  border: 1px solid transparent;
+  border-radius: var(--radius-small);
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), transform 160ms var(--ease-out);
+}
+
+.button-primary { background: var(--flame); color: var(--ink); }
+.button-primary:hover { background: var(--glow); }
+.button-primary[aria-disabled='true'] { background: var(--ash); cursor: progress; }
+.button-secondary { background: transparent; border-color: var(--line); color: inherit; }
+.button-secondary:hover { border-color: currentColor; }
+.button-quiet { padding-inline: 0; background: none; color: var(--ash); }
+.button-quiet:hover { color: var(--flame); }
+.button-primary:active, .button-secondary:active { transform: scale(0.98); }
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ash);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.text-link:hover { color: var(--flame); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }

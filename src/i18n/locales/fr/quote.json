@@ -1,0 +1,256 @@
+{
+  "title": "Un clic, une demande de devis.",
+  "intro": "Kamel Laidi, chef de projet et développeur full stack. Je cadre votre projet, puis je le code.",
+  "see_projects": "Voir les projets réalisés",
+  "write": {
+    "label": "Ou décrivez-le en une phrase",
+    "placeholder": "Ex. : automatiser nos rapports Excel",
+    "submit": "Analyser"
+  },
+  "nav": {
+    "step": "Question {{current}} sur {{total}}",
+    "last": "Dernière étape",
+    "back": "Retour",
+    "next": "Continuer",
+    "skip": "Passer",
+    "finish": "Aller directement à l’envoi",
+    "restart": "Recommencer",
+    "multi": "Plusieurs choix possibles"
+  },
+  "questions": {
+    "need": {
+      "label": "De quoi avez-vous besoin ?",
+      "options": {
+        "site": "Un site web",
+        "app": "Une application",
+        "tool": "Un outil interne",
+        "data": "Des tableaux de bord",
+        "lead": "Un chef de projet",
+        "unsure": "Je ne sais pas encore",
+        "hire": "Je recrute"
+      }
+    },
+    "siteGoal": {
+      "label": "À quoi doit servir le site ?",
+      "options": {
+        "showcase": "Présenter mon activité",
+        "shop": "Vendre en ligne",
+        "booking": "Prendre des réservations",
+        "redesign": "Remplacer un site existant"
+      }
+    },
+    "siteReady": {
+      "label": "Qu’avez-vous déjà ?",
+      "options": {
+        "logo": "Un logo",
+        "texts": "Les textes",
+        "photos": "Des photos",
+        "domain": "Un nom de domaine",
+        "nothing": "Rien pour l’instant"
+      }
+    },
+    "appPlatform": {
+      "label": "Où vos utilisateurs l’ouvriront-ils ?",
+      "options": {
+        "web": "Dans le navigateur",
+        "mobile": "Sur leur téléphone",
+        "both": "Les deux"
+      }
+    },
+    "appFeatures": {
+      "label": "Que doit-elle savoir faire ?",
+      "options": {
+        "accounts": "Gérer des comptes",
+        "payment": "Encaisser des paiements",
+        "calendar": "Gérer un planning",
+        "admin": "Offrir un espace d’administration",
+        "api": "Se connecter à d’autres outils",
+        "offline": "Fonctionner sans réseau"
+      }
+    },
+    "toolPain": {
+      "label": "Qu’est-ce qui vous fait perdre du temps ?",
+      "options": {
+        "reports": "Rédiger des rapports",
+        "reentry": "Ressaisir les mêmes données",
+        "forms": "Collecter des infos sur le terrain",
+        "planning": "Planifier les interventions",
+        "files": "Retrouver les bons fichiers"
+      }
+    },
+    "toolStack": {
+      "label": "Avec quoi travaillez-vous aujourd’hui ?",
+      "options": {
+        "excel": "Excel",
+        "sap": "SAP",
+        "sql": "Une base SQL",
+        "daxium": "Daxium",
+        "other": "Un autre logiciel",
+        "nothing": "Du papier"
+      }
+    },
+    "dataGoal": {
+      "label": "Que voulez-vous obtenir ?",
+      "options": {
+        "dashboard": "Suivre mes indicateurs",
+        "connect": "Relier plusieurs sources",
+        "clean": "Fiabiliser mes données",
+        "autoReport": "Recevoir des rapports automatiques"
+      }
+    },
+    "dataSource": {
+      "label": "Où sont vos données ?",
+      "options": {
+        "excel": "Dans Excel",
+        "sap": "Dans SAP",
+        "sql": "Dans une base SQL",
+        "api": "Dans un logiciel en ligne",
+        "nothing": "Je ne sais pas"
+      }
+    },
+    "leadPhase": {
+      "label": "Où en est le projet ?",
+      "options": {
+        "framing": "À cadrer",
+        "running": "Déjà lancé",
+        "stuck": "Bloqué ou en retard"
+      }
+    },
+    "leadTeam": {
+      "label": "Qui faut-il coordonner ?",
+      "options": {
+        "it": "La DSI",
+        "field": "Les équipes terrain",
+        "vendors": "Des prestataires",
+        "management": "La direction"
+      }
+    },
+    "unsurePain": {
+      "label": "Qu’est-ce qui vous amène ?",
+      "options": {
+        "time": "On perd du temps sur des tâches répétitives",
+        "visibility": "On manque de visibilité en ligne",
+        "silos": "Nos outils ne communiquent pas",
+        "idea": "J’ai une idée à valider"
+      }
+    },
+    "hireRole": {
+      "label": "Quel profil cherchez-vous ?",
+      "options": {
+        "dev": "Développeur full stack",
+        "lead": "Chef de projet",
+        "hybrid": "Les deux à la fois"
+      }
+    },
+    "hireContract": {
+      "label": "Quel type de contrat ?",
+      "options": {
+        "permanent": "CDI",
+        "fixed": "CDD",
+        "freelance": "Mission freelance",
+        "other": "Autre"
+      }
+    },
+    "deadline": {
+      "label": "Pour quand ?",
+      "options": {
+        "asap": "Dès que possible",
+        "quarter": "Dans les 3 mois",
+        "later": "Plus tard",
+        "flexible": "Pas de date fixée"
+      }
+    },
+    "budget": {
+      "label": "Quel budget envisagez-vous ?",
+      "options": {
+        "under1": "Moins de 1 000 €",
+        "from1to3": "1 000 à 3 000 €",
+        "from3to10": "3 000 à 10 000 €",
+        "over10": "Plus de 10 000 €",
+        "unknown": "À définir ensemble"
+      }
+    }
+  },
+  "analysis": {
+    "title": "Première lecture",
+    "reading": "Vous écrivez : « {{text}} »",
+    "edit": "Modifier : {{label}}",
+    "size": {
+      "small": "Projet léger",
+      "medium": "Projet de taille moyenne",
+      "large": "Projet conséquent"
+    },
+    "size_note": "Estimation automatique d’après vos réponses. Le devis chiffré vient de moi.",
+    "projects": "J’ai déjà réalisé",
+    "tech": "Technologies probables",
+    "points_title": "À préciser ensemble",
+    "warnings": {
+      "tightDeadline": "Le périmètre est large pour un démarrage immédiat : une première version réduite irait plus vite.",
+      "tightBudget": "Le périmètre dépasse sans doute ce budget : on choisira d’abord l’essentiel."
+    },
+    "points": {
+      "shop": "Le nombre de produits et les moyens de paiement",
+      "booking": "Vos créneaux et vos règles d’annulation",
+      "redesign": "L’adresse du site actuel et ce qu’il faut garder",
+      "nothingReady": "Qui prépare les textes et les photos",
+      "mobile": "iPhone, Android ou les deux",
+      "both": "Ce qui doit être disponible sur mobile en premier",
+      "accounts": "Les types d’utilisateurs et leurs droits",
+      "payment": "Paiement unique ou abonnement",
+      "offline": "Les données à garder accessibles sans réseau",
+      "reports": "Un exemple de rapport à produire",
+      "reentry": "Le trajet d’une donnée, de la saisie à l’archivage",
+      "forms": "Le nombre de personnes sur le terrain",
+      "planning": "Les règles d’affectation de vos équipes",
+      "files": "L’endroit où sont rangés les fichiers",
+      "sap": "Les accès possibles à votre environnement SAP",
+      "daxium": "Les formulaires Daxium déjà en place",
+      "connect": "La liste des sources à relier",
+      "dashboard": "Les trois chiffres que vous regardez en premier",
+      "clean": "Les erreurs les plus fréquentes",
+      "stuck": "Le point de blocage principal",
+      "framing": "Les objectifs et les contraintes déjà connus",
+      "vendors": "Les prestataires déjà engagés",
+      "silos": "Les outils à faire communiquer",
+      "idea": "À qui l’idée s’adresse",
+      "time": "La tâche qui revient le plus souvent",
+      "visibility": "Ce que vos clients doivent trouver",
+      "dev": "Votre stack technique",
+      "hybrid": "L’équilibre entre pilotage et développement"
+    }
+  },
+  "contact": {
+    "title": "Où vous envoyer le devis ?",
+    "title_hire": "Comment vous recontacter ?",
+    "name": "Nom",
+    "email": "Email",
+    "phone": "Téléphone (facultatif)",
+    "message": "Un détail à ajouter ? (facultatif)",
+    "privacy": "Vos coordonnées servent uniquement à répondre à cette demande.",
+    "submit": "Demander mon devis",
+    "submit_hire": "Envoyer ma proposition",
+    "sending": "Envoi en cours…",
+    "errors": {
+      "name": "Indiquez votre nom.",
+      "email": "Indiquez un email complet, par exemple nom@domaine.fr."
+    },
+    "failed": "L’envoi n’a pas abouti. Vos réponses sont conservées : réessayez, ou copiez la demande et envoyez-la-moi sur LinkedIn."
+  },
+  "copy": {
+    "action": "Copier ma demande",
+    "done": "Demande copiée",
+    "failed": "Copie impossible : sélectionnez le texte ci-dessous."
+  },
+  "sent": {
+    "title": "Demande envoyée.",
+    "title_hire": "Proposition envoyée.",
+    "body": "Merci {{name}}. Je lis vos réponses et je vous écris à {{email}}.",
+    "again": "Faire une autre demande"
+  },
+  "summary": {
+    "subject": "Demande de devis : {{need}}",
+    "subject_hire": "Proposition de recrutement",
+    "reference": "Projet de référence",
+    "sentence": "Description"
+  }
+}
