@@ -1,12 +1,13 @@
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ArrowLeft } from 'lucide-react';
+import { cleanUrl } from '../../quote/contactUrl';
 import { getEstimate, validateContact } from '../../quote/flow';
 import { buildSubject, buildSummary, formatEstimate } from '../../quote/summary';
 import { PROJECTS } from '../../demos/logic';
 import CopyRequest from './CopyRequest';
 
-const CONTACT_API_URL = import.meta.env.VITE_CONTACT_API_URL;
+const CONTACT_API_URL = cleanUrl(import.meta.env.VITE_CONTACT_API_URL);
 
 const FIELDS = [
   { name: 'name', type: 'text', autoComplete: 'name', required: true },
