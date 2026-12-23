@@ -10,13 +10,13 @@
 
 .jobs { display: grid; gap: var(--space-7); align-content: start; }
 .jobs article { max-width: 62ch; }
-.job-place { margin-top: var(--space-2); color: var(--flame); }
-.job-period { color: var(--ash); margin-bottom: var(--space-3); }
+.job-place { margin-top: var(--space-2); color: var(--accent); }
+.job-period { color: var(--ink-soft); margin-bottom: var(--space-3); }
 .jobs p + p { margin-top: var(--space-1); }
 .jobs .job-period + p, .jobs .job-period + p + p { margin-top: var(--space-3); }
 
 .skills { display: grid; gap: var(--space-5); align-content: start; }
-.skills dt { color: var(--ash); }
+.skills dt { color: var(--ink-soft); }
 .skills dd { font-size: var(--text-lg); }
 
 .hire {
@@ -28,7 +28,7 @@
   margin-top: var(--space-8);
   padding: var(--space-6);
   border-radius: var(--radius);
-  background: var(--plum);
+  background: var(--surface);
 }
 
 @media (max-width: 800px) {

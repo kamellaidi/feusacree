@@ -10,8 +10,8 @@ html {
 }
 
 body {
-  background: var(--night);
-  color: var(--glow);
+  background: var(--page);
+  color: var(--ink);
   font-family: var(--font-body);
   font-size: var(--text-base);
   line-height: 1.55;
@@ -34,16 +34,16 @@ a { color: inherit; text-underline-offset: 0.2em; }
 /* Surligneur : un trait de flamme sous les mots qui comptent */
 mark {
   padding: 0 0.15em;
-  background: linear-gradient(transparent 55%, rgb(244 185 209 / 0.38) 55%);
-  color: var(--glow);
+  background: linear-gradient(transparent 55%, rgb(240 110 165 / 0.42) 55%);
+  color: var(--ink);
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
 
-::selection { background: var(--flame); color: var(--ink); }
+::selection { background: var(--accent); color: var(--on-accent); }
 
 :focus-visible {
-  outline: 3px solid var(--flame);
+  outline: 3px solid var(--accent);
   outline-offset: 3px;
   border-radius: var(--radius-small);
 }
@@ -68,13 +68,13 @@ mark {
   transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), transform 160ms var(--ease-out);
 }
 
-.button-primary { background: var(--flame); color: var(--ink); }
-.button-primary:hover { background: var(--glow); }
-.button-primary[aria-disabled='true'] { background: var(--ash); cursor: progress; }
+.button-primary { background: var(--accent); color: var(--on-accent); }
+.button-primary:hover { background: var(--ink); }
+.button-primary[aria-disabled='true'] { background: var(--ink-soft); cursor: progress; }
 .button-secondary { background: transparent; border-color: var(--line); color: inherit; }
 .button-secondary:hover { border-color: currentColor; }
-.button-quiet { padding-inline: 0; background: none; color: var(--ash); }
-.button-quiet:hover { color: var(--flame); }
+.button-quiet { padding-inline: 0; background: none; color: var(--ink-soft); }
+.button-quiet:hover { color: var(--accent); }
 .button-primary:active, .button-secondary:active { transform: scale(0.98); }
 
 .text-link {
@@ -84,13 +84,13 @@ mark {
   padding: 0;
   border: 0;
   background: none;
-  color: var(--ash);
+  color: var(--ink-soft);
   text-decoration: underline;
   text-underline-offset: 0.2em;
   cursor: pointer;
 }
 
-.text-link:hover { color: var(--flame); }
+.text-link:hover { color: var(--accent); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

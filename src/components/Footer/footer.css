@@ -21,12 +21,12 @@
   margin-top: var(--space-7);
   padding: 0;
   list-style: none;
-  color: var(--ash);
+  color: var(--ink-soft);
 }
 
 .footer li:first-child { margin-right: auto; }
 .footer li a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; }
-.footer li a:hover { color: var(--flame); }
+.footer li a:hover { color: var(--accent); }
 
 @media (max-width: 640px) {
   .footer li:first-child { width: 100%; }

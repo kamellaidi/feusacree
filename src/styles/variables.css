@@ -1,16 +1,16 @@
 /* Tokens de design. Les composants n'utilisent que ces valeurs. */
 :root {
-  /* Couleurs : la nuit, la braise, la flamme rose, la cendre */
-  --night: #150a11;
-  --plum: #2b1622;
-  --plum-raised: #3a2030;
-  --line: #8f6a7e;      /* bordures de champs : 4:1 sur --night */
-  --flame: #f4b9d1;
-  --glow: #fff0f5;
-  --ash: #ccb2bf;
-  --rose: #f3d3e0;      /* section claire */
+  /* Couleurs : fond clair, encre prune, accent framboise */
+  --page: #fff7fa;
+  --surface: #fbe4ed;
+  --surface-hover: #f6d1df;
+  --line: #a07489;      /* bordures de champs : plus de 3:1 sur --page */
+  --accent: #b01257;    /* boutons pleins, liens survolés */
+  --on-accent: #ffffff;
+  --rose: #f3d3e0;      /* section des démos */
   --ink: #2a0f1c;
   --ink-soft: #6a3f54;
+  --error: #a33a00;
 
   /* Espacements */
   --space-1: 4px;

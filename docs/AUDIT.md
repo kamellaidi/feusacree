@@ -29,7 +29,7 @@ Méthode : lecture du code, captures ordinateur (1440 px) et iPhone 13, axe-core
 
 ## Direction visuelle (frontend-design, top-design, impeccable)
 
-Une seule idée forte : **le feu prend à mesure que la demande se remplit**. C'est le feu d'origine, recadré, avec sa teinte rose. Il mesure une vraie progression et s'embrase à l'envoi. Tout le reste est calme. L'animation respecte le réglage « réduire les animations » et peut être mise en pause.
+Une seule idée forte : **le feu prend à mesure que la demande se remplit**. C'est le feu d'origine, recadré, inversé pour vivre sur un fond clair. Il mesure une vraie progression et s'embrase à l'envoi. Tout le reste est calme. L'animation respecte le réglage « réduire les animations » et peut être mise en pause.
 
 Polices : Young Serif (titres) et Schibsted Grotesk (texte), hébergées avec le site, sans appel à Google.
 
