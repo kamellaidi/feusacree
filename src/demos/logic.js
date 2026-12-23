@@ -7,32 +7,72 @@ export const PROJECTS = {
   sahla: 'Sahla',
 };
 
-/* Assistant métier : trois tâches du quotidien, sur des données fictives. */
-export const TASKS = ['form', 'sql', 'backup'];
+/* Assistant métier : quatre traitements réels, sur des données fictives. */
+export const TASKS = ['dump', 'tags', 'spec', 'stats'];
 
-export const DELAYS = [7, 15, 30];
-const FILES = [
-  { id: 'D-104', days: 41 },
-  { id: 'D-117', days: 22 },
-  { id: 'D-121', days: 16 },
-  { id: 'D-130', days: 9 },
+// Sauvegarde brute : trois tables reliées par des numéros, illisibles telles quelles.
+export const DUMP = `[points]
+71;12;1
+72;14;0
+73;18;1
+[labels]
+12;lighting
+14;doors
+18;extinguishers
+[photos]
+IMG_01;72
+IMG_02;72
+IMG_03;73`;
+
+const readTables = (dump) => {
+  const tables = {};
+  let current;
+  for (const line of dump.split('\n')) {
+    const title = line.match(/^\[(.+)\]$/);
+    if (title) current = tables[title[1]] = [];
+    else current.push(line.split(';'));
+  }
+  return tables;
+};
+
+export const rebuildSheet = (dump) => {
+  const { points, labels, photos } = readTables(dump);
+  const names = Object.fromEntries(labels);
+  return points.map(([id, label, value]) => ({
+    label: names[label],
+    value: value === '1' ? 'ok' : 'ko',
+    photos: photos.filter(([, point]) => point === id).length,
+  }));
+};
+
+export const TAGS = {
+  text: '<%Client%>',
+  date: "<%F('dd/MM/yyyy', DateVisite)%>",
+  condition: "<%DisplayRow(Conforme=='True')%>",
+};
+
+export const FORM_JSON = `{ "fields": [
+  { "name": "client", "type": "string", "required": true },
+  { "name": "visit", "type": "date", "required": true },
+  { "name": "result", "type": "list", "required": true },
+  { "name": "picture", "type": "photo" }
+] }`;
+
+export const buildSpec = (json) =>
+  JSON.parse(json).fields.map(({ name, type, required = false }) => ({ name, type, required }));
+
+// Export brut : la même réponse écrite de plusieurs façons, et des lignes en double.
+export const EXPORT = [
+  [1, 'OK'], [2, 'ok'], [3, 'KO'], [4, 'Ok'], [5, 'OK'], [5, 'OK'], [6, 'n/a'],
+  [7, 'ko'], [8, 'OK'], [9, 'ok'], [9, 'ok'], [10, 'N/A'], [11, 'KO'], [12, 'OK'],
 ];
 
-export const getWaiting = (days) => FILES.filter((file) => file.days > days);
+export const cleanRows = (rows) => [...new Map(rows.map(([id, value]) => [id, value.toLowerCase()]))];
 
-export const buildQuery = (days) => `SELECT numero, jours_attente
-FROM dossiers
-WHERE statut = 'en attente'
-  AND jours_attente > ${days}
-ORDER BY jours_attente DESC;`;
-
-export const BACKUP = {
-  file: 'sauvegarde-telephone.zip',
-  records: [
-    { id: 'F-201', photos: 4 },
-    { id: 'F-202', photos: 2 },
-    { id: 'F-203', photos: 6 },
-  ],
+export const countValues = (rows) => {
+  const counts = new Map();
+  for (const [, value] of rows) counts.set(value, (counts.get(value) ?? 0) + 1);
+  return [...counts].sort((a, b) => b[1] - a[1]);
 };
 
 /* Fiche de visite : un rapport ne sort que si tous les points sont contrôlés. */
