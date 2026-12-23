@@ -254,7 +254,7 @@
       "name": "Indiquez votre nom.",
       "email": "Indiquez un email complet, par exemple nom@domaine.fr."
     },
-    "failed": "L’envoi n’a pas abouti. Vos réponses sont conservées : réessayez, ou copiez la demande et envoyez-la-moi sur LinkedIn.",
+    "failed": "L’envoi n’a pas abouti. Vos réponses sont conservées : réessayez dans un instant, ou copiez la demande pour la garder.",
     "estimate": "Votre estimation :"
   },
   "copy": {
