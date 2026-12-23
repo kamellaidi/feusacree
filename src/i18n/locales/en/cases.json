@@ -1,31 +1,31 @@
 {
   "title": "Does this sound familiar?",
-  "intro": "For four years I have been transforming the daily work of 200 people across four business lines at Qualiconsult Sécurité. Here is what came of it, and what I can do for you.",
+  "intro": "Whether you work alone or run a team, the sticking points are alike. I solved them for **200 users** at a construction-sector inspection company.",
   "cta": "That's us",
   "items": {
     "paper": {
-      "problem": "Our teams still fill in paper forms",
-      "done": "I moved an accredited activity from paper to a central solution: around ten mobile forms, some 1,000 records produced in the field, real-time tracking at the office."
+      "problem": "I still fill in paper forms",
+      "done": "I turn your paper sheets into **forms on your phone**. Already done for field teams: around 1,000 records, tracked **in real time** at the office."
     },
     "errors": {
-      "problem": "Mistakes reach our clients",
-      "done": "Reports were going out twice. I added detection at publication and a lock on the account manager's side. The problem went away."
+      "problem": "Mistakes reach my clients",
+      "done": "Documents were going out twice. I added an **automatic check** before sending, and the problem went away."
     },
     "silos": {
-      "problem": "Our tools don't talk to each other",
-      "done": "Electronic signature, calendars, partner platforms: I connect them so that information is only entered once."
+      "problem": "I type everything twice",
+      "done": "Calendar, electronic signature, management software: I **connect your tools** so information is entered **only once**."
     },
     "figures": {
-      "problem": "Getting our figures is painful",
-      "done": "I build the SAP dashboards used to steer the activity and to produce the statistics the ministry expects."
+      "problem": "I don't know where my figures stand",
+      "done": "I **extract your data**, wherever it lives, and turn it into a clear, up-to-date **dashboard**."
     },
     "change": {
       "problem": "A new tool arrives and nobody follows",
-      "done": "I supported 200 field users through a new signature flow, until the old tools were switched off. When something breaks, I am the one they call."
+      "done": "I **train** and **support** people until everyone uses it. When something breaks, I am the one they call."
     },
     "ai": {
-      "problem": "We don't know where to start with AI",
-      "done": "First we find the repetitive task that deserves it, then we place the agent with a human check. I did it for my own application, Sévée: several models take turns and every answer is verified."
+      "problem": "I don't know where to start with AI",
+      "done": "We find the **repetitive task** that deserves it, then place an **AI agent** there, with your approval. I created Sévée, an application where several AIs take turns."
     }
   }
 }

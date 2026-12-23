@@ -31,6 +31,15 @@ h3 { font-size: var(--text-xl); }
 dd { margin: 0; }
 button, input, textarea { font: inherit; }
 a { color: inherit; text-underline-offset: 0.2em; }
+/* Surligneur : un trait de flamme sous les mots qui comptent */
+mark {
+  padding: 0 0.15em;
+  background: linear-gradient(transparent 55%, rgb(244 185 209 / 0.38) 55%);
+  color: var(--glow);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
 ::selection { background: var(--flame); color: var(--ink); }
 
 :focus-visible {

@@ -52,12 +52,12 @@
 
 .header-cta { white-space: nowrap; }
 
-@media (min-width: 641px) {
+@media (min-width: 861px) {
   .header .short { display: none; }
 }
 
-/* Sur téléphone, les deux ancres passent dans le pied de page */
-@media (max-width: 640px) {
+/* Sur petit écran, les ancres passent dans le pied de page */
+@media (max-width: 860px) {
   .header { gap: var(--space-2); }
   .header nav, .header .long { display: none; }
 }

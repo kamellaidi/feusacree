@@ -1,14 +1,14 @@
 {
   "categories": {
     "project": "Project",
-    "build": "Development",
-    "connect": "Data and integration",
+    "build": "Sites and applications",
+    "connect": "Data and automation",
     "ai": "AI"
   },
   "items": {
-    "project": "Specifications, acceptance testing, training, change management, CAPM (PMI) in progress",
-    "build": "JavaScript, React, Vue, Node.js, PHP, Laravel",
-    "connect": "SQL Server, PostgreSQL, SAP HANA, SAP Analytics Cloud, Daxium, DocuSign, Microsoft Graph",
-    "ai": "Language model integration, failover between models, answer checking"
+    "project": "Understanding needs, specifications, testing, training, change support",
+    "build": "Business websites, online shops, booking, web and mobile applications, in JavaScript",
+    "connect": "Dashboards, BI, data extraction, software integration, electronic signature, automatic documents",
+    "ai": "AI agents, assistants, document reading and writing, answer checking"
   }
 }

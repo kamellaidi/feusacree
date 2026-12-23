@@ -1,31 +1,31 @@
 {
   "title": "Vous vous reconnaissez ?",
-  "intro": "Depuis quatre ans, je transforme le travail quotidien de 200 personnes sur quatre métiers, chez Qualiconsult Sécurité. Voici ce que ça donne, et ce que je peux refaire chez vous.",
+  "intro": "Seul à votre compte ou à la tête d’une équipe, les blocages se ressemblent. Je les ai réglés pour **200 utilisateurs** chez un acteur du BTP, dans le contrôle technique.",
   "cta": "C’est mon cas",
   "items": {
     "paper": {
-      "problem": "Nos équipes remplissent encore du papier",
-      "done": "J’ai fait passer une activité accréditée du papier à une solution centralisée : une dizaine de formulaires mobiles, environ 1 000 fiches produites sur le terrain, un suivi en temps réel au bureau."
+      "problem": "Je remplis encore du papier",
+      "done": "Je transforme vos fiches papier en **formulaires sur téléphone**. Déjà fait pour des équipes de terrain : environ 1 000 fiches, suivies **en temps réel** au bureau."
     },
     "errors": {
-      "problem": "Des erreurs partent chez nos clients",
-      "done": "Des rapports partaient en double. J’ai ajouté une détection à la publication et un verrou côté chargé d’affaires. Le problème a disparu."
+      "problem": "Des erreurs partent chez mes clients",
+      "done": "Des documents partaient en double. J’ai ajouté un **contrôle automatique** avant l’envoi, et le problème a disparu."
     },
     "silos": {
-      "problem": "Nos outils ne se parlent pas",
-      "done": "Signature électronique, agendas, plateformes partenaires : je les relie pour qu’une information ne soit saisie qu’une fois."
+      "problem": "Je ressaisis tout deux fois",
+      "done": "Agenda, signature électronique, logiciel de gestion : je **relie vos outils** pour saisir une information **une seule fois**."
     },
     "figures": {
-      "problem": "Nos chiffres sont pénibles à sortir",
-      "done": "Je construis les tableaux de bord SAP qui servent à piloter l’activité et à produire les statistiques attendues par le ministère."
+      "problem": "Je ne sais pas où j’en suis dans mes chiffres",
+      "done": "J’**extrais vos données**, là où elles se trouvent, et j’en fais un **tableau de bord** clair et à jour."
     },
     "change": {
       "problem": "Un nouvel outil arrive, personne ne suit",
-      "done": "J’ai accompagné 200 utilisateurs de terrain vers un nouveau parcours de signature, jusqu’à l’arrêt des anciens outils. Quand ça coince, c’est moi qu’ils appellent."
+      "done": "Je **forme** et j’**accompagne** jusqu’à ce que tout le monde s’en serve. Quand ça coince, c’est moi qu’on appelle."
     },
     "ai": {
-      "problem": "L’IA, on ne sait pas par où commencer",
-      "done": "On cherche d’abord la tâche répétitive qui le mérite, puis on place l’agent avec un contrôle humain. Je l’ai fait pour ma propre application, Sévée : plusieurs modèles se relaient et chaque réponse est vérifiée."
+      "problem": "L’IA, je ne sais pas par où commencer",
+      "done": "On repère la **tâche répétitive** qui le mérite, puis on y place un **agent IA**, avec votre validation. J’ai créé Sévée, une application où plusieurs IA se relaient."
     }
   }
 }

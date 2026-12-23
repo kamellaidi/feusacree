@@ -1,8 +1,8 @@
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ArrowLeft } from 'lucide-react';
-import { validateContact } from '../../quote/flow';
-import { buildSubject, buildSummary } from '../../quote/summary';
+import { getEstimate, validateContact } from '../../quote/flow';
+import { buildSubject, buildSummary, formatEstimate } from '../../quote/summary';
 import { PROJECTS } from '../../demos/logic';
 import CopyRequest from './CopyRequest';
 
@@ -22,12 +22,13 @@ const ContactStep = ({ headingRef, quote, onSent }) => {
   const formRef = useRef(null);
 
   const { answers, sentence, reference } = quote;
+  const estimate = getEstimate(answers);
   const suffix = answers.need === 'hire' ? '_hire' : '';
 
   // La demande est toujours rédigée en français, quelle que soit la langue du visiteur.
   const tFr = i18n.getFixedT('fr', 'quote');
   const summary = buildSummary(tFr, {
-    answers, sentence, contact, referenceTitle: PROJECTS[reference],
+    answers, sentence, contact, estimate, referenceTitle: PROJECTS[reference],
   });
 
   const update = ({ target: { name, value } }) => {
@@ -81,6 +82,12 @@ const ContactStep = ({ headingRef, quote, onSent }) => {
         <p className="step-position">{t('nav.last')}</p>
       </div>
       <h2 ref={headingRef} tabIndex={-1}>{t(`contact.title${suffix}`)}</h2>
+
+      {estimate && (
+        <p className="contact-estimate">
+          {t('contact.estimate')} <mark>{t('analysis.estimate', formatEstimate(estimate, i18n.resolvedLanguage))}</mark>
+        </p>
+      )}
 
       {FIELDS.map(({ name, required, ...input }) => (
         <div className="field" key={name}>

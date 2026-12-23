@@ -1,10 +1,10 @@
 {
   "title": "Votre métier, transformé en outil.",
-  "intro": "Je suis Kamel Laidi. Je pars de votre façon de travailler, puis je construis l’application, l’automatisation ou l’agent IA qui vous fait gagner du temps.",
+  "intro": "Je suis Kamel Laidi. Je crée le **site**, l’**application**, l’**automatisation** ou l’**agent IA** qui vous fait gagner du temps. Quelques questions, et vous voyez une **estimation de prix**.",
   "see_projects": "Essayer les démos",
   "write": {
     "label": "Ou décrivez-le en une phrase",
-    "placeholder": "Ex. : passer nos fiches papier sur tablette",
+    "placeholder": "Ex. : un site pour mon salon de coiffure",
     "submit": "Analyser"
   },
   "nav": {
@@ -22,10 +22,10 @@
     "need": {
       "label": "De quoi avez-vous besoin ?",
       "options": {
-        "tool": "Digitaliser un process",
-        "ai": "Mettre l’IA au travail",
-        "data": "Relier mes outils et mes données",
-        "lead": "Être accompagné sur un projet",
+        "tool": "Gagner du temps au quotidien",
+        "ai": "Utiliser l’IA",
+        "data": "Suivre mes chiffres",
+        "lead": "Être accompagné",
         "app": "Créer une application",
         "site": "Créer un site web",
         "unsure": "Je ne sais pas encore",
@@ -73,6 +73,7 @@
     "toolPain": {
       "label": "Qu’est-ce qui vous fait perdre du temps ?",
       "options": {
+        "books": "Tenir mes comptes",
         "reports": "Rédiger des rapports",
         "reentry": "Ressaisir les mêmes données",
         "forms": "Collecter des infos sur le terrain",
@@ -84,11 +85,10 @@
       "label": "Avec quoi travaillez-vous aujourd’hui ?",
       "options": {
         "excel": "Excel",
-        "sap": "SAP",
-        "sql": "Une base SQL",
-        "daxium": "Daxium",
+        "sql": "Une base de données",
         "other": "Un autre logiciel",
-        "nothing": "Du papier"
+        "nothing": "Du papier",
+        "erp": "Un logiciel de gestion"
       }
     },
     "dataGoal": {
@@ -104,10 +104,10 @@
       "label": "Où sont vos données ?",
       "options": {
         "excel": "Dans Excel",
-        "sap": "Dans SAP",
-        "sql": "Dans une base SQL",
+        "sql": "Dans une base de données",
         "api": "Dans un logiciel en ligne",
-        "nothing": "Je ne sais pas"
+        "nothing": "Je ne sais pas",
+        "erp": "Dans un logiciel de gestion"
       }
     },
     "leadPhase": {
@@ -121,7 +121,7 @@
     "leadTeam": {
       "label": "Qui faut-il coordonner ?",
       "options": {
-        "it": "La DSI",
+        "it": "L’équipe informatique",
         "field": "Les équipes terrain",
         "vendors": "Des prestataires",
         "management": "La direction"
@@ -162,16 +162,6 @@
         "flexible": "Pas de date fixée"
       }
     },
-    "budget": {
-      "label": "Quel budget envisagez-vous ?",
-      "options": {
-        "under1": "Moins de 1 000 €",
-        "from1to3": "1 000 à 3 000 €",
-        "from3to10": "3 000 à 10 000 €",
-        "over10": "Plus de 10 000 €",
-        "unknown": "À définir ensemble"
-      }
-    },
     "aiTask": {
       "label": "Quelle tâche voulez-vous lui confier ?",
       "options": {
@@ -190,24 +180,25 @@
         "personal": "Des données personnelles",
         "unknown": "Je ne sais pas"
       }
+    },
+    "siteSize": {
+      "label": "Quelle taille ?",
+      "options": {
+        "one": "Une seule page",
+        "few": "2 à 5 pages",
+        "many": "Plus de 5 pages"
+      }
     }
   },
   "analysis": {
-    "title": "Première lecture",
+    "title": "Votre estimation",
     "reading": "Vous écrivez : « {{text}} »",
     "edit": "Modifier : {{label}}",
-    "size": {
-      "small": "Projet léger",
-      "medium": "Projet de taille moyenne",
-      "large": "Projet conséquent"
-    },
-    "size_note": "Estimation automatique d’après vos réponses. Le devis chiffré vient de moi.",
+    "size_note": "Calculée sur vos réponses, sans engagement. Je confirme le prix exact après avoir lu votre demande.",
     "projects": "Un projet proche",
-    "tech": "Technologies probables",
     "points_title": "À préciser ensemble",
     "warnings": {
-      "tightDeadline": "Le périmètre est large pour un démarrage immédiat : une première version réduite irait plus vite.",
-      "tightBudget": "Le périmètre dépasse sans doute ce budget : on choisira d’abord l’essentiel."
+      "tightDeadline": "Le périmètre est large pour un démarrage immédiat : une première version réduite irait plus vite."
     },
     "points": {
       "shop": "Le nombre de produits et les moyens de paiement",
@@ -224,8 +215,6 @@
       "forms": "Le nombre de personnes sur le terrain",
       "planning": "Les règles d’affectation de vos équipes",
       "files": "L’endroit où sont rangés les fichiers",
-      "sap": "Les accès possibles à votre environnement SAP",
-      "daxium": "Les formulaires Daxium déjà en place",
       "connect": "La liste des sources à relier",
       "dashboard": "Les trois chiffres que vous regardez en premier",
       "clean": "Les erreurs les plus fréquentes",
@@ -244,25 +233,29 @@
       "sort": "Quelques documents types et le tri attendu",
       "write": "Un exemple de texte réussi",
       "search": "L’endroit où se trouve l’information aujourd’hui",
-      "chain": "Les étapes où une personne doit valider"
-    }
+      "chain": "Les étapes où une personne doit valider",
+      "erp": "Le nom de votre logiciel et vos accès",
+      "books": "Comment vous tenez vos comptes aujourd’hui"
+    },
+    "estimate": "Entre {{low}} et {{high}}"
   },
   "contact": {
-    "title": "Où vous envoyer le devis ?",
+    "title": "Où vous répondre ?",
     "title_hire": "Comment vous recontacter ?",
     "name": "Nom",
     "email": "Email",
     "phone": "Téléphone (facultatif)",
     "message": "Un détail à ajouter ? (facultatif)",
     "privacy": "Vos coordonnées servent uniquement à répondre à cette demande.",
-    "submit": "Demander mon devis",
+    "submit": "Envoyer ma demande",
     "submit_hire": "Envoyer ma proposition",
     "sending": "Envoi en cours…",
     "errors": {
       "name": "Indiquez votre nom.",
       "email": "Indiquez un email complet, par exemple nom@domaine.fr."
     },
-    "failed": "L’envoi n’a pas abouti. Vos réponses sont conservées : réessayez, ou copiez la demande et envoyez-la-moi sur LinkedIn."
+    "failed": "L’envoi n’a pas abouti. Vos réponses sont conservées : réessayez, ou copiez la demande et envoyez-la-moi sur LinkedIn.",
+    "estimate": "Votre estimation :"
   },
   "copy": {
     "action": "Copier ma demande",
@@ -279,7 +272,8 @@
     "subject": "Demande de devis : {{need}}",
     "subject_hire": "Proposition de recrutement",
     "reference": "Projet de référence",
-    "sentence": "Description"
+    "sentence": "Description",
+    "estimate": "Estimation affichée"
   },
   "hiring": "Vous recrutez ?",
   "resume": "Reprendre ma demande"
