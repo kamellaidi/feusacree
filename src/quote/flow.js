@@ -112,7 +112,7 @@ export const getEstimate = (answers) => {
 
 // Identifiants des démos (demos.json) : uniquement des projets visibles sur la page.
 const PROJECTS_BY_ANSWER = {
-  tool: 'assistant', reports: 'assistant', forms: 'assistant', reentry: 'assistant',
+  tool: 'assistant', books: 'taxee', reports: 'assistant', forms: 'assistant', reentry: 'assistant',
   ai: 'sevee', app: 'sevee', accounts: 'sevee', payment: 'sevee', dev: 'sevee',
   shop: 'locstore', booking: 'locstore', calendar: 'locstore', planning: 'locstore',
   showcase: 'sahla', web: 'sahla', hybrid: 'assistant',

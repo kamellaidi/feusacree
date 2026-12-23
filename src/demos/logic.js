@@ -2,6 +2,7 @@
 
 export const PROJECTS = {
   assistant: 'Assistant métier',
+  taxee: 'Taxee Pro',
   sevee: 'Sévée',
   locstore: "Loc'Store",
   sahla: 'Sahla',
@@ -73,6 +74,24 @@ export const countValues = (rows) => {
   const counts = new Map();
   for (const [, value] of rows) counts.set(value, (counts.get(value) ?? 0) + 1);
   return [...counts].sort((a, b) => b[1] - a[1]);
+};
+
+/* Taxee Pro : recettes d'un service comparées au taximètre, calculs repris de l'application. */
+export const SHIFT = { meter: '248,50', card: '171,50', cash: '57,00' };
+const VAT_RATE = 0.1; // courses de taxi
+
+// Montant tapé à la main, en centimes. Vide compte pour zéro, illisible rend null.
+const parseCents = (text) => {
+  const clean = text.replace(/\s/g, '').replace(',', '.');
+  if (clean === '') return 0;
+  return /^\d+(\.\d{1,2})?$/.test(clean) ? Math.round(Number(clean) * 100) : null;
+};
+
+export const readShift = (totals) => {
+  const [meter, card, cash] = [totals.meter, totals.card, totals.cash].map(parseCents);
+  if ([meter, card, cash].includes(null)) return { collected: null, gap: null, vat: null };
+  const collected = card + cash;
+  return { collected, gap: meter - collected, vat: Math.round((collected * VAT_RATE) / (1 + VAT_RATE)) };
 };
 
 /* Fiche de visite : un rapport ne sort que si tous les points sont contrôlés. */

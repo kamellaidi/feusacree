@@ -5,6 +5,7 @@
   "open": "Open the application",
   "items": {
     "assistant": "The tool I coded for my own daily work. It reads a backup, writes the tags for a low-code form, creates a specification and produces statistics.",
+    "taxee": "A self-employed taxi driver’s application, on the phone. It checks the takings at the end of a shift, stores receipts and estimates the VAT and tax to set aside.",
     "sevee": "One job ad, one CV rewritten for it. Several AI models take turns and a check reviews their work: gaps are flagged, never made up.",
     "locstore": "A rental shop. It knows the stock day by day, so it never rents out what is already gone.",
     "sahla": "Algerian Arabic, written with the digits of your keyboard. The application holds over 2,300 words, with instant search."
@@ -99,6 +100,21 @@
         "n/a": "Not applicable"
       }
     }
+  },
+  "taxee": {
+    "note": "Simplified demo, with fictional amounts. The application is private. Your turn: correct the cash until the amounts match.",
+    "heading": "End of shift",
+    "fields": {
+      "meter": "Taximeter",
+      "card": "Card",
+      "cash": "Cash"
+    },
+    "short": "{{amount}} missing",
+    "over": "{{amount}} too much",
+    "balanced": "The amounts match",
+    "invalid": "Check the amounts",
+    "collected": "Collected",
+    "vat": "Including 10% VAT"
   },
   "sevee": {
     "note": "Example prepared in advance, with no AI call. The application itself is online, in French.",

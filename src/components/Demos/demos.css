@@ -57,6 +57,19 @@
 .bars dd { display: flex; align-items: center; gap: var(--space-2); padding-right: 2rem; font-variant-numeric: tabular-nums; }
 .bar { flex: none; height: 20px; border-radius: 0 4px 4px 0; background: #8f74dc; transition: width 300ms var(--ease-out); }
 
+/* Taxee Pro : blanc, encre et vert, comme l'application */
+.demo-taxee { width: 100%; max-width: 30rem; justify-self: center; padding: 0; overflow: hidden; background: #fff; color: #15181a; }
+.taxi-head { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-4) var(--space-5); background: #15181a; color: #fff; font-weight: 600; }
+.taxi-body { padding: var(--space-3) var(--space-5) var(--space-5); }
+.taxi-body label { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); padding: var(--space-2) 0; }
+.taxi-amount { display: flex; align-items: center; gap: var(--space-2); }
+.taxi-amount input { width: 7rem; min-height: 44px; padding: 0 var(--space-3); border: 1px solid #8b9296; border-radius: var(--radius-small); background: #fff; color: inherit; font: inherit; text-align: right; }
+.taxi-gap { margin: var(--space-3) 0; padding: var(--space-3) var(--space-4); border-radius: var(--radius-small); background: #fdf0dc; color: #8a4b00; font-size: var(--text-lg); font-weight: 600; }
+.taxi-gap.is-ok { background: #e0f3ea; color: #0a6b42; }
+.taxi-body dl div { display: flex; justify-content: space-between; gap: var(--space-4); padding: var(--space-3) 0; }
+.taxi-body dl div + div { border-top: 1px solid #e3e6e7; }
+.taxi-body dd { font-weight: 600; }
+
 /* Sévée : blanc, noir, surligneur */
 .demo-sevee { background: #ffe94a; color: #111; }
 .demo-choice { display: flex; flex-wrap: wrap; gap: var(--space-2); }

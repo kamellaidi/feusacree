@@ -13,7 +13,7 @@ Ce projet est mon prochain site personnel de portfolio, développé avec React e
 
 💻 **Design Responsive** : Le Portfolio Feu Sacree est conçu pour être entièrement responsive, s'adaptant à différentes tailles d'écran et appareils. Que vous consultiez le site sur un ordinateur de bureau, une tablette ou un téléphone mobile, le contenu sera affiché de manière optimale.
 
-📚 **Projets et Expériences** : Quatre démos à essayer dans la page (`src/components/Demos`, règles dans `src/demos/logic.js`) et six problèmes de client avec ce que j'ai fait pour les résoudre (`src/components/Cases`).
+📚 **Projets et Expériences** : Cinq démos à essayer dans la page (`src/components/Demos`, règles dans `src/demos/logic.js`) et six problèmes de client avec ce que j'ai fait pour les résoudre (`src/components/Cases`).
 
 ## Demande de devis
 

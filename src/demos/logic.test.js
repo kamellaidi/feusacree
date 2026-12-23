@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  DUMP, EXPORT, FORM_JSON, buildSpec, cleanRows, countValues, getAvailable, getTotal, pickDay, readReport, rebuildSheet, tailorCv,
+  DUMP, EXPORT, FORM_JSON, SHIFT, buildSpec, cleanRows, countValues, getAvailable, getTotal, pickDay, readReport, readShift, rebuildSheet, tailorCv,
 } from './logic.js';
 
 test('le rapport reste bloqué tant qu’un point manque', () => {
@@ -46,4 +46,12 @@ test('le cahier des charges reprend chaque champ du JSON', () => {
 test('le nettoyage retire les doublons et unifie les réponses', () => {
   assert.equal(countValues(EXPORT).length, 7);
   assert.deepEqual(countValues(cleanRows(EXPORT)), [['ok', 7], ['ko', 3], ['n/a', 2]]);
+});
+
+test('la fin de service annonce l’écart avec le taximètre et la TVA comprise', () => {
+  assert.deepEqual(readShift(SHIFT), { collected: 22850, gap: 2000, vat: 2077 });
+  assert.equal(readShift({ ...SHIFT, cash: '77' }).gap, 0);
+  assert.equal(readShift({ ...SHIFT, cash: '100.5' }).gap, -2350);
+  assert.equal(readShift({ ...SHIFT, cash: '' }).gap, 7700);
+  assert.equal(readShift({ ...SHIFT, cash: '7a' }).gap, null);
 });
